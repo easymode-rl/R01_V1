@@ -1,0 +1,1 @@
+{"role":5,"name":"size prediction and update","design_sha256":"5ce19a29444383d47a6046b158821a1b8b023293d36b830a23dcb08515f497f2","layout":{"checkpoint":"round 10829 reference","cells":3,"inputs":36,"taps":[0,1,2],"thresholds":[0,0,0],"edges":[],"update_module":"coefficient-update.json","forward_ticks":2}}

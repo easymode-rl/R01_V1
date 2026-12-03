@@ -1,0 +1,1 @@
+{"role":14,"name":"history word memory","design_sha256":"a5b846c06e42ed6d9c6f6afacec3db21a275660bb892484c112b2e94878b3346","layout":{"unit":{"t":[1,0,0,-1],"out":2,"rows":[[0,0,0,0,1,1],[0,0,1,0,0,-1],[1,1,0,0,0,0],[0,0,0,0,0,0]]},"assembly":"15-question-word-composition.h","constructor":"history_words_init"}}

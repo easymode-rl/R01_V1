@@ -1,0 +1,1 @@
+{"role":13,"name":"component prediction polarity","design_sha256":"ec8a189a23fbd25c4d50ed22b9302ecb991ed5fe728b18ecdc3ef31baecd4c32","layout":{"circuit":{"t":[1,0,-2],"out":0,"rows":[[0,1,1,0,0],[0,0,0,1,1],[0,0,0,-1,-1]]}}}
