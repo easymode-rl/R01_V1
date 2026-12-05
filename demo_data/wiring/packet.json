@@ -1,0 +1,60 @@
+{
+  "format": "r01.threshold_graph",
+  "version": 3,
+  "inputs": [
+    "p0",
+    "p1",
+    "p2",
+    "p3"
+  ],
+  "bank_nodes": [
+    {
+      "id": "brick1_out",
+      "type": "bank_component",
+      "component_hash": "919717c757a67a08782055827455ad873dc6b957668429b06bdb72eb8a0ffb6d",
+      "input_pins": [
+        "p1",
+        "p3"
+      ],
+      "initial_state": "zero"
+    },
+    {
+      "id": "brick2_out",
+      "type": "bank_component",
+      "component_hash": "010c4cb44eabe712d12cffb3cbed67133c8b86ff8e616208b3a0d89514d65c26",
+      "input_pins": [
+        "brick1_out",
+        "p3"
+      ],
+      "initial_state": "zero"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "y0_cell0",
+      "type": "threshold",
+      "threshold": 2,
+      "weights": {
+        "p1": 1,
+        "p2": 1,
+        "brick1_out": 3,
+        "brick2_out": -1
+      },
+      "feedback_weight": 0
+    },
+    {
+      "id": "y1_cell0",
+      "type": "threshold",
+      "threshold": 0,
+      "weights": {
+        "p3": -2,
+        "brick2_out": 1
+      },
+      "feedback_weight": 0
+    }
+  ],
+  "outputs": {
+    "y0": "y0_cell0",
+    "y1": "y1_cell0"
+  }
+}

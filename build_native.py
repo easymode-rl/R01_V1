@@ -21,6 +21,7 @@ TARGETS = {
     "target/engine/cascade/engine.c": "target/engine/cascade/engine.dll",
     "target/bridge/lifelong/board.c": "target/bridge/lifelong/board.dll",
     "target/bridge/lifelong/skill.c": "target/bridge/lifelong/skill.dll",
+    "target/bridge/bank-compose/bank_native.c": "target/bridge/bank-compose/bank_native.dll",
 }
 
 def main():

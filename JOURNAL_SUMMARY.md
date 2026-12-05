@@ -13,6 +13,13 @@
 | #0645, #0647, #0649 | The libraries grew from 5 to 15 to 64 skills. The final switchboard used just the three skills it needed, cleared 256/256 gauntlets, and saved 98.46% of native cycles against its matched always-on control. |
 | #0650 | Learned a fourth skill from episode scores and installed it on Shelf 7. All 56 protected skills and seven shelf routers kept their hashes. The new board proved exact, cleared 256/256 four-stage missions, and reproduced every tick of the original three-stage tests. |
 | #0651–#0652 | Promoted opt-in `--outcome-learn` and `--skill-switchboard` after the copy and rollback checks. The live Shield passed 256/256 and dropped to 0/256 with feedback cut. The live four-stage board saved 98.51% of native cycles and called none of its 60 distractors. |
+| #0655–#0656 | Native elections discovered the right bank components and their external pin wiring. The two-component arm proved all six outputs, completed 960 sealed episodes, and passed independent component cuts and JSON reload. |
+| #0657 | Same-tick wiring from the first component into the second solved both serial controllers. The control stayed parallel. Cutting the serial edge broke only the counter output. |
+| #0658–#0659 | Promoted opt-in `--bank-compose` after copy, rollback, and live checks. Both saved v3 graphs proved exact and reproduced all 49,152 live sealed ticks on reload. Demo 5 reruns these proofs and the serial cut in Python. |
+
+## The 10 Standing Rules of R01
+
+The [standing rules](README.md#the-10-standing-rules-of-r01) set the standard for design, replay, verification, and promotion. Rule 10 keeps general analysis and control in the 22-role core and stores task-specific skills, memories, and thoughts in a separate on-demand library. The #0659 target takes generic requests and loads verified components from the bank.
 
 ## Dead Ends to Avoid
 

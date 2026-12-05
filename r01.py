@@ -78,9 +78,49 @@ def source_switchboard(args):
     return 0
 
 
+
+def source_bank_compose(args):
+    parser = argparse.ArgumentParser(description="Prove and replay a saved bank graph in Python.",
+                                     allow_abbrev=False)
+    parser.add_argument("--bank-compose", action="store_true", required=True)
+    parser.add_argument("--target", required=True, type=Path)
+    parser.add_argument("--audit-dir", type=Path)
+    parser.add_argument("--budget-seconds", type=float, default=60.0)
+    parser.add_argument("--workers", type=int, choices=(8,), default=8)
+    options = parser.parse_args(args)
+    if not 0.25 <= options.budget_seconds <= 60.0:
+        parser.error("--budget-seconds must be in [0.25, 60].")
+    request = json.loads(options.target.read_bytes())
+    if not isinstance(request, dict) or request.get("action", "synthesize") != "reload":
+        parser.error("For bank synthesis, build a working copy with build_native.py. "
+                     "For a compiler-free walkthrough, run run_demo.py wiring.")
+    if set(request) - {"action", "machine", "circuit_path", "programs"}:
+        parser.error("Unknown bank reload fields.")
+    audit = options.audit_dir
+    if audit and audit.exists() and (not audit.is_dir() or any(audit.iterdir())):
+        parser.error("Use a new or empty audit directory.")
+    try:
+        from demos.wiring import reload_saved
+    except ModuleNotFoundError as error:
+        if error.name != "z3":
+            raise
+        parser.exit(1, "Install the verifier with python -m pip install z3-solver\n")
+    circuit = options.target.parent / request["circuit_path"]
+    result = reload_saved(json.loads(circuit.read_bytes()), request["machine"], request["programs"])
+    encoded = json.dumps(result, separators=(",", ":"))
+    if audit:
+        audit.mkdir(parents=True, exist_ok=True)
+        (audit / "result.json").write_text(encoded + "\n", encoding="utf-8")
+        (audit / "circuit.json").write_text(json.dumps(result["artifact"], indent=2) + "\n", encoding="utf-8")
+    print(encoded)
+    return 0
+
+
 def main():
     args = sys.argv[1:]
     lifelong = ROOT / "target/bridge/lifelong"
+    if "--bank-compose" in args and not (ROOT / "target/bridge/bank-compose/bank_native.dll").is_file():
+        return source_bank_compose(args)
     if "--skill-switchboard" in args and not (lifelong / "board.dll").is_file():
         return source_switchboard(args)
     if "--outcome-learn" in args and not (lifelong / "skill.dll").is_file():
