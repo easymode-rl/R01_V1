@@ -1,0 +1,4 @@
+# Preserve the exact UTF-8 bytes behind the SHA-256 manifests.
+bank/** -text
+target/bridge/lifelong/fixtures/** -text
+demo_data/** -text

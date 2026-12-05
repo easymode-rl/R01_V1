@@ -19,6 +19,8 @@ TARGETS = {
     "native/graph.c": "target/bridge/online/lib/graph.dll",
     "native/vm.c": "target/bridge/online/lib/vm.dll",
     "target/engine/cascade/engine.c": "target/engine/cascade/engine.dll",
+    "target/bridge/lifelong/board.c": "target/bridge/lifelong/board.dll",
+    "target/bridge/lifelong/skill.c": "target/bridge/lifelong/skill.dll",
 }
 
 def main():
@@ -43,7 +45,8 @@ def main():
             target = build / output
             target.parent.mkdir(parents=True, exist_ok=True)
             options = ["-shared", "-Wl,--export-all-symbols"] if target.suffix == ".dll" else []
-            subprocess.run([compiler, "-O2", "-s", *options, str(build / source), "-o", str(target)], check=True)
+            flags = ["-O3", "-DPACK_PORTS"] if source.startswith("target/bridge/lifelong/") else ["-O2"]
+            subprocess.run([compiler, *flags, "-s", *options, str(build / source), "-o", str(target)], check=True)
         build.rename(destination)
     print(f"Built {len(TARGETS)} native modules in {destination}")
 

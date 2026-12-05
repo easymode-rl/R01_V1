@@ -1,48 +1,81 @@
-"""Opt-in target modes for the recurrent and online engines."""
-import argparse,json,os,runpy,shutil,sys,tempfile,zipfile,subprocess
-from pathlib import Path
+"""Dispatch the lifecycle modes without entering the existing caller paths."""
+import argparse
+import json
+import os
+from pathlib import Path, PurePosixPath
+import runpy
+import shutil
+import subprocess
+import sys
+import tempfile
 from types import SimpleNamespace
+from zipfile import ZipFile
+
+MODES = {"--outcome-learn": "outcome", "--skill-switchboard": "switchboard"}
+LEGACY = {"--online-closure", "--per-bit-recurrent", "--slice-compose", "--cascade", "--shared-dag"}
+PREFIX = "bridge/lifelong/"
+
 
 def main():
-    modes=('--online-closure','--per-bit-recurrent','--slice-compose')
-    if not any(s.partition('=')[0] in modes for s in sys.argv[1:]):
-        return runpy.run_module('dispatch613',run_name='__main__')
-    parser=argparse.ArgumentParser(allow_abbrev=False)
-    group=parser.add_mutually_exclusive_group(required=True)
-    for mode in modes:group.add_argument(mode,action='store_true')
-    parser.add_argument('--target',required=True,type=Path)
-    parser.add_argument('--audit-dir',type=Path)
-    args=parser.parse_args()
-    mode='online' if args.online_closure else 'perbit' if args.per_bit_recurrent else 'compose'
-    audit=args.audit_dir.resolve() if args.audit_dir else None
-    if audit and audit.exists() and (not audit.is_dir() or any(audit.iterdir())):parser.error('Use an empty audit directory.')
-    archive=Path(sys.argv[0]).resolve()
-    from worker_group import Job
-    with tempfile.TemporaryDirectory(prefix='r01-target-') as tmp:
-        d=Path(tmp)
-        with zipfile.ZipFile(archive) as z:
-            for member in z.namelist():
-                prefix=next((p for p in ('bridge/'+mode+'/','bridge/common/','bridge/bank/') if member.startswith(p)),None)
-                if prefix:
-                    dest=d/('bank' if prefix.endswith('/bank/') else '.')/member[len(prefix):]
-                    dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(member))
-        env=dict(os.environ,R01_TARGET_ARCHIVE=str(archive),PYTHONDONTWRITEBYTECODE='1',R01_CASCADE_W='8',R01_CASCADE_K='16',R01_STUDY_0512_WIDTH='4',STUDY_TASK='machine',STUDY_ARM='B')
-        job=Job()
+    flags = {v.partition("=")[0] for v in sys.argv[1:]}
+    if not flags.intersection(MODES):
+        return runpy.run_module("dispatch637", run_name="__main__")
+
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    group = parser.add_mutually_exclusive_group(required=True)
+    for flag, mode in MODES.items():
+        group.add_argument(flag, dest="mode", action="store_const", const=mode)
+    parser.add_argument("--target", required=True, type=Path)
+    parser.add_argument("--audit-dir", type=Path)
+    opt = parser.parse_args()
+    if flags.intersection(LEGACY):
+        parser.error("Choose one synthesis mode.")
+    if opt.audit_dir and opt.audit_dir.exists() and (
+            not opt.audit_dir.is_dir() or any(opt.audit_dir.iterdir())):
+        parser.error("Use an empty audit directory.")
+
+    archive = Path(sys.argv[0]).resolve()
+    environment = dict(os.environ, R01_TARGET_ARCHIVE=str(archive),
+                       PYTHONDONTWRITEBYTECODE="1", R01_STUDY_0512_WIDTH="4")
+    with tempfile.TemporaryDirectory(prefix="r01-lifelong-") as scratch:
+        folder = Path(scratch)
+        with ZipFile(archive) as bundle:
+            for name in bundle.namelist():
+                if not name.startswith(PREFIX):
+                    continue
+                relative = PurePosixPath(name.removeprefix(PREFIX))
+                if relative.is_absolute() or ".." in relative.parts:
+                    raise ValueError("Invalid archive member")
+                output = folder.joinpath(*relative.parts)
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_bytes(bundle.read(name))
+            for name in ("model", "search"):
+                (folder / (name + ".py")).write_bytes(bundle.read(f"engine/tree/{name}.py"))
+        from worker_group import Job
+        job = Job()
         try:
-            with subprocess.Popen([sys.executable,'-B',str(d/'entry.py'),mode,str(args.target.resolve())],cwd=d,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE) as child:
+            command = [sys.executable, "-B", str(folder/"lifecycle.py"), opt.mode, str(opt.target.resolve())]
+            with subprocess.Popen(command, cwd=folder, env=environment, stdin=subprocess.PIPE,
+                                  stdout=subprocess.DEVNULL) as p:
                 try:
-                    job.assign(SimpleNamespace(sentinel=child._handle));out=child.communicate(b'go\n',timeout=110)[0]
+                    job.assign(SimpleNamespace(sentinel=p._handle))
+                    p.communicate(b"go\n", timeout=150)
                 finally:
-                    if child.poll() is None:job.cancel();child.wait()
-                if child.returncode:raise SystemExit(child.returncode)
-            status=job.status()
-            if status['active']:raise RuntimeError('Worker drain failed')
-            result=json.loads((d/'result.json').read_bytes());result['process_job']=status
-            if audit:
-                audit.mkdir(parents=True,exist_ok=True)
-                for f in d.iterdir():
-                    if f.is_dir() and f.name not in ('lib','bank','__pycache__'):shutil.copytree(f,audit/f.name)
-                    elif f.suffix in ('.json','.smt2'):shutil.copyfile(f,audit/f.name)
-            print(json.dumps(result,separators=(',',':')))
-        finally:job.close()
-if __name__=='__main__':main()
+                    if p.poll() is None:
+                        job.cancel()
+                        p.wait()
+                if p.returncode:
+                    raise SystemExit(p.returncode)
+            result = json.loads((folder/"result.json").read_bytes())
+            result["process_job"] = job.status()
+            if result["process_job"]["active"]:
+                raise RuntimeError("Worker drain failed")
+            if opt.audit_dir:
+                shutil.copytree(folder/"audit",opt.audit_dir,dirs_exist_ok=True)
+            print(json.dumps(result,separators=(",",":")))
+        finally:
+            job.close()
+
+
+if __name__ == "__main__":
+    main()

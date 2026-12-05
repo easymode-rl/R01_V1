@@ -1,4 +1,5 @@
 """Portable entry point for the released R01 target engine."""
+import argparse
 import importlib.metadata
 import json
 import os
@@ -49,9 +50,43 @@ def engine(args, directory, solver, capture=False):
     return subprocess.run([sys.executable, "-B", str(archive), *args], env=env,
                           text=True, capture_output=capture)
 
+
+def source_switchboard(args):
+    parser = argparse.ArgumentParser(description="Verify the bundled 64-skill switchboard in Python.",
+                                     allow_abbrev=False)
+    parser.add_argument("--skill-switchboard", action="store_true", required=True)
+    parser.add_argument("--target", required=True, type=Path)
+    parser.add_argument("--audit-dir", type=Path)
+    options = parser.parse_args(args)
+    request = json.loads(options.target.read_bytes())
+    if not isinstance(request, dict) or request.get("action", "run") != "run" or "bank" in request:
+        parser.error("Use build_native.py for shelf training and custom-bank execution.")
+    audit = options.audit_dir
+    if audit and audit.exists() and (not audit.is_dir() or any(audit.iterdir())):
+        parser.error("Use a new or empty audit directory.")
+    try:
+        from demos.switchboard import verify_board
+    except ModuleNotFoundError as error:
+        if error.name != "z3":
+            raise
+        parser.exit(1, "Install the verifier with python -m pip install z3-solver\n")
+    result = json.dumps(verify_board(), separators=(",", ":"))
+    if audit:
+        audit.mkdir(parents=True, exist_ok=True)
+        (audit / "result.json").write_text(result + "\n", encoding="utf-8")
+    print(result)
+    return 0
+
+
 def main():
+    args = sys.argv[1:]
+    lifelong = ROOT / "target/bridge/lifelong"
+    if "--skill-switchboard" in args and not (lifelong / "board.dll").is_file():
+        return source_switchboard(args)
+    if "--outcome-learn" in args and not (lifelong / "skill.dll").is_file():
+        raise SystemExit("To evolve a fresh policy, build a native working copy with build_native.py. "
+                         "To replay saved outcome policies without a compiler, run run_demo.py memory.")
     if not (ROOT / "target/engine/cascade/engine.dll").is_file():
-        args = sys.argv[1:]
         load_only = False
         if "--per-bit-recurrent" in args and "--target" in args:
             request = Path(args[args.index("--target") + 1])
@@ -64,7 +99,7 @@ def main():
         solver = find_z3()
         if not solver:
             raise SystemExit("Install Z3 or run python -m pip install z3-solver")
-        return engine(sys.argv[1:], base, solver).returncode
+        return engine(args, base, solver).returncode
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -1,36 +1,61 @@
-# R01_Genome_Alpha
+# R01 v1.1 · #0652 source release
 
-R01 builds and reuses small circuits on a regular home PC. Give it examples of what a circuit should do, and it searches for a network of binary threshold cells that fits them. Each cell outputs a 0 or 1. Feeding those bits back on the next tick gives the circuit memory.
+R01 builds and reuses small circuits on a regular home PC. Each cell adds its connected inputs, checks a threshold, and outputs a bit. Feeding some of those bits back gives the circuit memory. Once R01 learns a circuit, it can save the weights and use that circuit in another task.
 
-For example, we gave R01 a 4-bit interface and a rule for connecting slices. R01 evolved a slice that can hold a value, add one, subtract one, or shift left. It also evolved the gate that feeds the first slice. We connected eight copies of the same slice to make a 32-bit core with no retraining. We used Z3 to check the register and output flag against the specification for every starting value and instruction.
+For example, R01 evolved one 4-bit slice that can hold, increment, decrement, or shift a register. We connected eight copies of that slice into a 32-bit core with zero retraining. Z3 checks the assembled circuit against the instruction rules.
 
-## Run the demo
+## What runs each tick?
 
-On 64-bit Windows with 64-bit Python 3.12, run these commands from this folder. The demo needs no compiler or GPU.
+The switchboard keeps its skill library on disk. It runs the routers when a stage starts and executes one selected skill per tick. Growing the library from 5 to 64 skills increased the number of stored cells while the measured number of active cells stayed small.
+
+| Archived experiment | Skills / stored skill cells | Active cells/tick | Native cycles/tick | Cycle savings vs its always-on control |
+|---|---:|---:|---:|---:|
+| #0645 · 5-skill router | 5 / 24 | 8.73 | 290.5 | 66.43% |
+| #0647 · 15-skill event-driven router | 15 / 74 | 4.61 | 160.5 | 93.14% |
+| #0649 · 64-skill two-level switchboard | 64 / 322 | 4.84 | 179.0 | 98.46% |
+| #0652 · 64-skill lifelong switchboard | 64 / 322 | 4.70 | 177.2 | 98.51% |
+| #0652 · Matched 64-skill always-on control | 64 / 322 | 322.43 | 11,862.1 | — |
+
+The lifelong board added a learned reactor and cleared 256/256 four-stage missions with zero calls to 60 distractors. Z3 checked every stage order and legal disturbance history. All 56 protected skills and seven shelf routers kept their SHA-256 hashes, and all 20,223 original mission ticks matched. The cycle savings come from the matched native run. The compiler-free demo checks the same traces and counts active cells on your machine. The 5-skill benchmark used a different mission and explicit context inputs.
+
+## Run the demos
+
+Use Python 3.10 or newer. From the repository folder, install Z3 once.
 
 ```powershell
 python -m pip install z3-solver
-python -B run_demo.py
 ```
 
-The demo loads the saved circuits, assembles the 32-bit core, and runs 55 test ticks. Look for `55/55`. The proof prints `UNSAT` for the working core and `SAT` when the demo deliberately disconnects a carry wire. To try your own instruction sequence, edit [examples/alu32.json](examples/alu32.json) and run the demo again.
+| Command | What it shows |
+|---|---|
+| `python -B run_demo.py alu` | Reuses the saved 4-bit slice in a 32-bit core, checks 55 ticks, and shows how cutting a ripple link breaks the proof. |
+| `python -B run_demo.py switchboard` | Replays 256 four-stage missions, checks the protected shelf hashes and original trace, and freezes each router level in turn. |
+| `python -B run_demo.py memory` | Replays the Delayed-Cue Shield and Key-and-Door policies learned from episode scores alone. Cutting feedback drops each from 256/256 to 0/256. |
+| `python -B run_demo.py ladder` | Reuses AND and a serial adder to check all 65,536 byte products, a 13-cell MAC, and a 38-cell recurrent threshold guard. |
 
-## Build a new circuit
+Run all four with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible.
 
-To evolve a BCD counter that counts from 0 to 9 and wraps to 0, put 64-bit LLVM-MinGW on your path and run these commands.
+## Explore the source
+
+- [demos/](demos/) contains the reference executor, replay, and proof code. [demo_data/](demo_data/) contains weights, sealed scenarios, and provenance.
+- [bank/](bank/) holds five verified components. [target/](target/) contains the search code, [core/](core/) the runtime dependencies, and [roles/](roles/) the role designs.
+- [JOURNAL_SUMMARY.md](JOURNAL_SUMMARY.md) summarizes the verified experiments and where search got stuck.
+
+The #0652 launcher exposes both new modes. On Windows you can verify the bundled board with the same Python-only backend as Demo 2.
+
+```powershell
+& ".\Train Challenger.cmd" --target examples\switchboard.json --skill-switchboard
+```
+
+For new synthesis, use 64-bit Python 3.12, Z3, and LLVM-MinGW on Windows. Build a separate native working copy. In that copy, `--outcome-learn` evolves a fresh Shield from episode scores and `--skill-switchboard` can run the native board or train an incremental shelf addition.
 
 ```powershell
 python -B build_native.py ..\r01-native
 Set-Location ..\r01-native
-& ".\Train Challenger.cmd" --target examples\bcd.json --per-bit-recurrent
+& ".\Train Challenger.cmd" --target examples\outcome-shield.json --outcome-learn
+& ".\Train Challenger.cmd" --target examples\switchboard.json --skill-switchboard
 ```
 
-The build creates a new sibling folder. With MinGW-w64 GCC, add `--cc x86_64-w64-mingw32-gcc` to the build command. Older two-input and tree search modes also use Node.js. A search can reach its time limit before finding a proven circuit.
+R01 is experimental. It was built on a home PC and is released as is under the [MIT License](LICENSE). Copyright © 2026 Easymode.RL.
 
-## Explore the source
-
-- `bank/` holds the five reusable circuits. `examples/` contains the demo programs and synthesis requests.
-- `target/` contains the search code. `core/` contains its dependencies and the C runtime. `roles/` contains the 22 role designs.
-- [Research highlights and dead ends](JOURNAL_SUMMARY.md) covers what worked and where the approach fell short.
-
-R01 is experimental and released as is under the [MIT License](LICENSE).
+[Recurrent Binary Discord](https://discord.gg/mHpv5wtRp)

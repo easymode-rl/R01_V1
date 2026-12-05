@@ -1,20 +1,23 @@
-# What worked on the home PC
+# Research highlights
 
-| Experiment | Verified result | What the result buys a builder |
-|---|---|---|
-| Live engine, #0637 | The installed system had 22 roles. Eight launcher controls ran through the live caller. Scalar search reproduced the earlier circuit, proof, and decision trace. | A working baseline for checking that a new search method preserves an existing behavior. |
-| Shared-layer DAGs, #0582 | One shared layer fed four outputs. Six of 12 whole controllers and 27 of 48 channels proved exact. Native cycles per tick fell 43.67% on the shared proved controllers. The 92.38% episode result fell short of the 92.55% survival gate. | Sharing a useful hidden computation can reduce execution cost. A mistake in a shared component can affect several outputs. |
-| Overlapping residual cascades, #0596 | One-cell clauses reading all eight inputs gave 9/16 exact channels. Traffic passed all four channels and its full safety and service contract. | A later clause can correct a mistake while preserving a useful earlier circuit. |
-| Online learning and closure, #0623 | The stream started with zero examples and used no in-stream Z3. Post-stream counterexample patches reached 16/16 plant-reachable channels, 4/4 contracts, and 1,024/1,024 drift-free episodes in 114.66 CPU seconds. Two channels also proved exact on unrestricted histories. | Verify the domain the controller will actually encounter and retain the incumbent when a small repair suffices. |
-| Hidden state, #0631 and #0632 | Per-bit training used teacher state on observed transitions. After closing the internal register, all four machines in each panel proved exact on both the task output and the full state word. The second panel included a 4-bit accumulator. | Intermediate supervision can make synthesis tractable while leaving state pins internal at runtime. |
-| Reusable ALU slice, #0635 | One evolved four-instruction 4-bit slice and one evolved opcode gate composed into 8-, 16- and 32-bit registers with zero retraining. Whole-system flag and register proofs passed at all widths. Cutting the first ripple link produced counterexamples. | A supplied interface and topology let one learned component serve many widths. Z3 checked the 32-bit state space symbolically. |
-| Automatic component selection, #0639 | Native Role 12 screened three verified memory components one at a time. All three controllers selected the relevant component. All six outputs proved exact, all 768 standard and 192 stress programs survived, and removing the elected component broke both outputs on every task. | A small bank of previously verified skills can support blind retrieval under a new output policy. |
+| Receipt | What worked |
+|---|---|
+| #0637 | The 22-role engine passed eight live launcher checks, including the scalar circuit, proof, and trace replay. |
+| #0582, #0596 | Shared-layer DAGs proved 6 of 12 whole controllers. Overlapping residual cascades proved 9 of 16 channels, including all four Traffic channels and its safety and service contract. |
+| #0623 | Online training started with zero examples. Incremental post-stream repairs reached 16/16 plant-reachable channels, 4/4 contracts, and 1,024/1,024 sealed episodes in 114.66 CPU seconds. |
+| #0631–#0632 | Training one next-state bit at a time and closing the recurrent loop yielded exact hidden-state circuits, including a 4-bit accumulator. |
+| #0635 | One saved 4-bit slice built 8-, 16-, and 32-bit cores without retraining. Whole-system proofs passed. Cutting the first ripple link broke them. |
+| #0639 | Screening saved components one at a time selected the right one on three tasks and proved all six outputs. |
+| #0641–#0642 | A saved AND and serial adder built the byte multiplier. Reusing the multiplier and adder built a 13-cell MAC. A newly evolved latch and policy made a 38-cell guard that retained its alert after the accumulator wrapped. |
+| #0643–#0644 | Policies trained purely on episode outcomes learned to time a shield, collect a key and open a door, and make repeat deliveries. Cutting feedback broke the shield and door policies on every sealed episode. |
+| #0645, #0647, #0649 | The libraries grew from 5 to 15 to 64 skills. The final switchboard used just the three skills it needed, cleared 256/256 gauntlets, and saved 98.46% of native cycles against its matched always-on control. |
+| #0650 | Learned a fourth skill from episode scores and installed it on Shelf 7. All 56 protected skills and seven shelf routers kept their hashes. The new board proved exact, cleared 256/256 four-stage missions, and reproduced every tick of the original three-stage tests. |
+| #0651–#0652 | Promoted opt-in `--outcome-learn` and `--skill-switchboard` after the copy and rollback checks. The live Shield passed 256/256 and dropped to 0/256 with feedback cut. The live four-stage board saved 98.51% of native cycles and called none of its 60 distractors. |
 
 ## Dead Ends to Avoid
 
-- A single polarity for a whole stateful trajectory hid valid leaves whenever sibling activity changed the output sign. Score informative ticks separately.
-- Disjoint two-input trees could not represent most channels in the four unfactored controller tasks. Check representability before increasing the search budget.
-- A full episodic buffer that always kept the first observations stopped learning from late mistakes. Track admissions and test on fresh episodes.
-- Rebuilding an entire cascade for one counterexample wasted CPU. Try a residual patch first and retain a rebuild fallback.
-- Grading only the last tick of a trajectory concealed intermediate counter errors. Inspect full traces and verify from reset.
-
+- Grading only the final tick concealed intermediate errors. Check complete traces.
+- Keeping only the earliest observations prevented late mistakes from influencing learning. Track what memory admits and evicts.
+- Rebuilding a whole cascade for each counterexample wasted CPU. Try a small repair first.
+- Choosing a skill on every tick allowed transient readings to switch a correct policy out mid-stage. Route on the stage transition.
+- Training both router levels at once let untrained shelves make good routes look bad. Train shelves first, freeze them, then train the top router.

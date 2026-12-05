@@ -1,0 +1,20 @@
+{
+  "id": "mac16",
+  "level": 3,
+  "components": [
+    "byte_multiplier",
+    "add"
+  ],
+  "member_hashes": {
+    "paired.json": "b9d85e17b6a772c6ad1addd8d8efac3eed34380f8f33bd854b3d4096168e7ac5",
+    "verify.smt2": "9ac7a7714976df3ab9fb05f45b48e8b3fcd7050f58ee707725c00002d9eb3310",
+    "proofs/B-intact-word.smt2": "69c753f9b7485096f44fbeae996ea2b5bd19614aed1d25ee87cc5b58ab2e6b28",
+    "proofs/B-intact-carry.smt2": "54f9e8e5d50d59f40f79b424d0ebcd57eb5e31d84e987e44c2b27d6c55f35cf0",
+    "toolbox/byte_multiplier.json": "f2f2ab9bc0c659504634e1b1fa40d7a461c52fdbbc2613c0b4221bc0eda77b5c",
+    "toolbox/level1.json": "42b9702b0affb214439b97481fc137c63187e875f0867a7d8af58fb55e96675d",
+    "tables.json": "6dfcf62273720fd212e50f8bf341d250f16063df112c775b6e40b7aea7aaf5d2"
+  },
+  "parent_receipt": "eefd25f7dfc045e9a42d1c6ac701cb582571acd8857567ce4686eba27dcf23c9",
+  "cells": 13,
+  "signed_wires": 86
+}
