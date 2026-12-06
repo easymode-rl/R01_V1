@@ -1,27 +1,19 @@
-/* In-process adapter for the verified, unmodified Role 21 scan graph. */
+/* In-process adapter for the certified two-tick Role 21 cursor. */
 #include "../cegis-msg0289/bridge.c"
 #include "../cegis-msg0288/neighbors.c"
 
-/* Cursor rail read at the beginning of each slot. The completion rail ends a scan. */
-static bit scan_frame[6][13];
-API void scan_begin(unsigned count){
-    if(!count || count>4096)abort();
-    memset(state[CURSOR],0,sizeof(state[CURSOR]));
-    for(int t=0;t<6;t++)
-        for(int j=0;j<12;j++)scan_frame[t][j]=((count-1)>>j)&1;
-    scan_frame[0][12]=0;
-    run(CURSOR,scan_frame[0],4);
-}
+API void scan_begin(unsigned count){ role21_begin(count); }
 API unsigned scan_slot(void){
     unsigned slot=0;
-    for(int j=0;j<12;j++)slot|=(unsigned)state[CURSOR][j]<<j;
+    for(unsigned j=0;j<12;j++) slot|=(unsigned)state[CURSOR][j]<<j;
     return slot;
 }
+API void scan_limit(unsigned count){ role21_set_limit(count); }
 API int scan_next(void){
-    scan_frame[0][12]=1;
-    run(CURSOR,scan_frame[0],6);
+    role21_advance();
     return state[CURSOR][12];
 }
+
 static int decide(int improved){
     bit ballot[2][3]={{0}},decision[2][4]={{0}};
     ballot[0][0]=ballot[1][0]=(bit)improved;

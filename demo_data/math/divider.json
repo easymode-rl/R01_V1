@@ -1,0 +1,420 @@
+{
+  "schema": "r01-unsigned-restoring-divider",
+  "version": 1,
+  "operand_bits": 8,
+  "outputs": {
+    "quotient": [
+      0,
+      7
+    ],
+    "remainder": [
+      8,
+      15
+    ],
+    "div_by_zero": 16
+  },
+  "zero_divisor": {
+    "quotient": 0,
+    "remainder": 0,
+    "div_by_zero": 1
+  },
+  "frame": {
+    "rounds": 8,
+    "dividend_bits": "MSB first",
+    "trial_bits": "LSB first",
+    "trial_extra_pins": [
+      0,
+      0,
+      0
+    ],
+    "trial_initial_state": [
+      0,
+      0,
+      0
+    ],
+    "restore_mux_pins": [
+      "select",
+      "trial_diff",
+      "old_rem"
+    ],
+    "zero_mask": "Use saved mux on all quotient and remainder bits"
+  },
+  "subtractor": [
+    {
+      "pins": 6,
+      "rows": [
+        [
+          -1,
+          [
+            [
+              -1,
+              2
+            ],
+            [
+              -2,
+              -2
+            ],
+            [
+              -3,
+              2
+            ],
+            [
+              -5,
+              -1
+            ],
+            [
+              -6,
+              -1
+            ]
+          ]
+        ],
+        [
+          1,
+          [
+            [
+              -1,
+              -1
+            ],
+            [
+              -2,
+              2
+            ],
+            [
+              -3,
+              -3
+            ],
+            [
+              -5,
+              2
+            ],
+            [
+              -6,
+              1
+            ]
+          ]
+        ],
+        [
+          4,
+          [
+            [
+              -2,
+              1
+            ],
+            [
+              -3,
+              -1
+            ],
+            [
+              -4,
+              1
+            ],
+            [
+              -5,
+              -2
+            ],
+            [
+              -6,
+              -1
+            ]
+          ]
+        ]
+      ],
+      "tap": 0,
+      "ticks": 1
+    },
+    {
+      "pins": 9,
+      "rows": [
+        [
+          -2,
+          [
+            [
+              -1,
+              4
+            ],
+            [
+              -2,
+              -2
+            ],
+            [
+              -3,
+              -5
+            ],
+            [
+              -4,
+              -1
+            ],
+            [
+              -5,
+              -2
+            ],
+            [
+              -6,
+              1
+            ],
+            [
+              -7,
+              -4
+            ],
+            [
+              -8,
+              2
+            ],
+            [
+              -9,
+              -1
+            ]
+          ]
+        ],
+        [
+          1,
+          [
+            [
+              -2,
+              1
+            ],
+            [
+              -3,
+              -1
+            ],
+            [
+              -4,
+              2
+            ],
+            [
+              -5,
+              -2
+            ],
+            [
+              -6,
+              -1
+            ],
+            [
+              -7,
+              -2
+            ],
+            [
+              -8,
+              4
+            ],
+            [
+              -9,
+              2
+            ]
+          ]
+        ],
+        [
+          4,
+          [
+            [
+              -1,
+              2
+            ],
+            [
+              -2,
+              2
+            ],
+            [
+              -3,
+              -2
+            ],
+            [
+              -4,
+              -1
+            ],
+            [
+              -5,
+              2
+            ],
+            [
+              -6,
+              -2
+            ],
+            [
+              -7,
+              -1
+            ],
+            [
+              -8,
+              -2
+            ],
+            [
+              -9,
+              -1
+            ]
+          ]
+        ]
+      ],
+      "tap": 0,
+      "ticks": 1
+    }
+  ],
+  "mux": [
+    {
+      "raw": {
+        "pins": 8,
+        "rows": [
+          [
+            4,
+            [
+              [
+                -1,
+                -2
+              ],
+              [
+                -2,
+                3
+              ],
+              [
+                -3,
+                5
+              ],
+              [
+                -8,
+                1
+              ]
+            ]
+          ]
+        ],
+        "tap": 0,
+        "ticks": 1
+      },
+      "fold": null
+    },
+    {
+      "raw": {
+        "pins": 8,
+        "rows": [
+          [
+            4,
+            [
+              [
+                -1,
+                2
+              ],
+              [
+                -2,
+                4
+              ],
+              [
+                -3,
+                1
+              ],
+              [
+                -7,
+                -1
+              ]
+            ]
+          ]
+        ],
+        "tap": 0,
+        "ticks": 1
+      },
+      "fold": {
+        "pins": 2,
+        "rows": [
+          [
+            0,
+            [
+              [
+                -1,
+                1
+              ],
+              [
+                -2,
+                1
+              ]
+            ]
+          ]
+        ],
+        "tap": 0,
+        "ticks": 2
+      }
+    }
+  ],
+  "zero": [
+    {
+      "raw": {
+        "pins": 8,
+        "rows": [
+          [
+            -1,
+            [
+              [
+                -1,
+                -1
+              ],
+              [
+                -2,
+                -2
+              ],
+              [
+                -3,
+                -2
+              ],
+              [
+                -4,
+                -2
+              ],
+              [
+                -5,
+                -2
+              ],
+              [
+                -6,
+                -2
+              ],
+              [
+                -7,
+                -2
+              ],
+              [
+                -8,
+                -1
+              ]
+            ]
+          ]
+        ],
+        "tap": 0,
+        "ticks": 1
+      },
+      "fold": null
+    }
+  ],
+  "provenance": {
+    "subtractor": {
+      "result_sha256": "7b5aafbe0a94f540cf50355858b703d458b73a6d80982dc1b9925810b7451994",
+      "native_proof": {
+        "verdict": "unsat",
+        "w": [],
+        "label": null,
+        "sha256": "124d8e699b852f85ee855acf0feca9a66fe050c2c41aadd9e61203d70eb8a258"
+      },
+      "receipt": "0626",
+      "arm": "B"
+    },
+    "mux": {
+      "experiment": "0669",
+      "winner_sha256": "7e5ac331b66965eb66a8f9eb8e6cf2e47a82b98b19abb016d377047c7349d658"
+    },
+    "zero": {
+      "experiment": "0669",
+      "winner_sha256": "38403e05329d50ab4eded3cd28ec3c18651c636463693ee3bd094f35f3b162d5"
+    },
+    "fold_bank_sha256": "0dbb5b65c27fe30cc1bdd6eb987d4371258e15cf8e350293495d624057b5ca04"
+  },
+  "footprint": {
+    "subtractor": {
+      "cells": 6,
+      "wires": 41
+    },
+    "mux": {
+      "cells": 3,
+      "wires": 10
+    },
+    "zero": {
+      "cells": 1,
+      "wires": 8
+    }
+  }
+}

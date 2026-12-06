@@ -32,12 +32,50 @@ static void run(int id,const bit *frames,size_t ticks){
     if(execute(g.cells,g.inputs,ticks,g.threshold,g.ro,g.rs,g.rw,g.io,g.is,g.iw,state[id],frames,trace)) abort();
     memcpy(state[id],trace+(ticks-1)*g.cells,g.cells);
 }
+#include "../../../../native-source/role21_0666.h"
+/* The stock bridge retains its public scan ABI and Role 23 restart contract. */
+typedef int (*Role21Step)(size_t,size_t,const int*,const size_t*,const unsigned*,
+                          const int*,const size_t*,const unsigned*,const int*,
+                          const bit*,const bit*,bit*);
+static Role21Step role21_step;
+static bit role21_limit[12];
+static uint64_t role21_calls;
+
+API void role21_bind_0667(Role21Step fn){ role21_step=fn; }
+API uint64_t role21_advances_0667(void){ return role21_calls; }
+
+static void role21_set_limit(unsigned count){
+    if(!count || count>4096) abort();
+    for(unsigned j=0;j<12;j++) role21_limit[j]=((count-1)>>j)&1u;
+}
+
+static void role21_advance(void){
+    const bit zero[ROLE21_FEATURES]={0};
+    bit frame[25],commit[50],out[13];
+    bit *q=state[CURSOR];
+    memcpy(frame,q,13);
+    memcpy(frame+13,role21_limit,12);
+    memcpy(commit,q,13);
+    if(!role21_step ||
+       role21_step(ROLE21_FEATURES,25,r21_features_t,r21_features_zero,NULL,NULL,
+                   r21_features_off,r21_features_src,r21_features_w,zero,frame,commit+13) ||
+       role21_step(13,50,r21_commit_t,r21_commit_zero,NULL,NULL,
+                   r21_commit_off,r21_commit_src,r21_commit_w,zero,commit,out)) abort();
+    memcpy(q,out,13);
+    ++role21_calls;
+}
+
+static void role21_begin(unsigned count){
+    memset(state[CURSOR],0,sizeof(state[CURSOR]));
+    role21_set_limit(count);
+}
+
 static void cursor(int reset){
-    /* Live Role 21 startup and advance contract. Limit 50 ballots = 150 proposals. */
-    bit frames[6][13]={0};
-    for(int t=0;t<6;t++)for(int j=0;j<12;j++)frames[t][j]=(49u>>j)&1;
-    if(reset){memset(state[CURSOR],0,80);run(CURSOR,frames[0],4);}
-    else {frames[0][12]=1;run(CURSOR,frames[0],6);}
+    if(reset) role21_begin(50);
+    else {
+        role21_set_limit(50);
+        role21_advance();
+    }
 }
 API void start(uint32_t seed){
     memset(state,0,sizeof(state));
@@ -56,17 +94,27 @@ API unsigned motor_word(void){
 }
 /* Feed legal unary frames to the actual Role 12 comparator cell. A base-16
    digit is doubled to leave room for the previous strict-greater rail. */
-API int higher(unsigned challenger,unsigned incumbent){
-    bit greater=0;
-    do{
-        unsigned a=2*(challenger&15)+greater,b=2*(incumbent&15);
-        bit frame[96]={0};
-        for(unsigned j=0;j<32;j++){frame[2*j]=(j<a);frame[64+j]=(j>=b);}
-        run(COMPARE,frame,1);greater=state[COMPARE][0];
-        challenger>>=4;incumbent>>=4;
-    }while(challenger||incumbent);
-    return greater;
+typedef unsigned (*Role12_0662)(void *,const void *,const void *,
+                                          const unsigned *,unsigned,unsigned);
+static Role12_0662 role12_0662;
+static void *role12_step;
+static const void *role12_nets,*role12_chains;
+static const unsigned *role12_taps;
+static uint64_t role12_votes;
+API void role12_bind_0662(Role12_0662 vote,void *step,const void *nets,
+                          const void *chains,const unsigned *taps){
+    role12_0662=vote; role12_step=step; role12_nets=nets;
+    role12_chains=chains; role12_taps=taps;
 }
+API uint64_t role12_votes_0662(void){return role12_votes;}
+API int higher(unsigned challenger,unsigned incumbent){
+    if(!role12_0662)abort();
+    unsigned out=role12_0662(role12_step,role12_nets,role12_chains,role12_taps,challenger,incumbent);
+    if(out>1)abort();
+    role12_votes++;
+    return (int)out;
+}
+
 static int read_onehot(int id,const int *tap){
     int selected=-1;
     for(int j=0;j<4;j++)if(state[id][tap[j]]){

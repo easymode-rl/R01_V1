@@ -1,10 +1,19 @@
-# R01 v1.2 · #0659 source release
+# R01 v1.3 · #0668 source release
 
 R01 builds and reuses small circuits on a regular home PC. Each cell adds its connected inputs, checks a threshold, and outputs a bit. Feeding some of those bits back gives the circuit memory. Once R01 learns a circuit, it can save the weights and use that circuit in another task.
 
 For example, R01 evolved one 4-bit slice that can hold, increment, decrement, or shift a register. We connected eight copies of that slice into a 32-bit core with zero retraining. Z3 checks the assembled circuit against the instruction rules.
 
-R01 can also choose saved components and wire their ports. It learned to send a pattern detector’s output into a decade counter and chose parallel wiring for a separate code gate. Both saved graphs are readable JSON.
+R01 can also choose saved components and wire their ports. It learned to send a pattern detector’s output into a decade counter and chose parallel wiring for a separate code gate. The same reuse approach built integer division, square root, circle collision, and a discrete PID controller. The saved circuits are readable JSON.
+
+## Core improvements
+
+| Role | Deployed change | Measured native savings |
+|---|---|---|
+| #12, component choice | 485 to 83 cells | 40.7% fewer cycles through the full chooser and 77.3% fewer through the numeric vote |
+| #21, closure scan cursor | 74 to 50 cells and 6 to 2 ticks per advance | 51.5% fewer cycles per advance through the caller and 20.7% less CPU on fixed-work Regulator search |
+
+Both replacements passed Z3 equivalence and reproduced the recorded elections. These numbers come from the matched live native runs. The Python demos verify saved circuits and trace results.
 
 ## What runs each tick?
 
@@ -35,13 +44,16 @@ python -m pip install z3-solver
 | `python -B run_demo.py memory` | Replays the Delayed-Cue Shield and Key-and-Door policies learned from episode scores alone. Cutting feedback drops each from 256/256 to 0/256. |
 | `python -B run_demo.py ladder` | Reuses AND and a serial adder to check all 65,536 byte products, a 13-cell MAC, and a 38-cell recurrent threshold guard. |
 | `python -B run_demo.py wiring` | Checks the 160-state Packet-Batch Counter and a parallel code gate. Cuts the serial wire and shows the first wrong output. |
+| `python -B run_demo.py math_suite` | Checks every byte division and 16-bit square root, sealed circle boundaries, and a simulated PID controller that locks in 256/256 episodes versus 0/256 for P-only control. |
+| `python -B run_demo.py vulcan` | Checks all 256 combinations of eight form flags, catches 1,000 simulated extraction errors, and proves the approval rule. |
 
-Run all five with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible.
+Run all seven with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
 
 ## Explore the source
 
 - [demos/](demos/) contains the reference executor, replay, and proof code. [demo_data/](demo_data/) contains weights, sealed scenarios, and provenance.
 - [bank/](bank/) holds five verified components. [target/](target/) contains the search code, [core/](core/) the runtime dependencies, and [roles/](roles/) the role designs.
+- [The live source manifest](roles/live-source-manifest.json) records the promoted Role #12 and Role #21 artifacts and their hashes. The optional native build compiles the updated search bridges and numeric ballot and cursor paths.
 - [JOURNAL_SUMMARY.md](JOURNAL_SUMMARY.md) summarizes the verified experiments and where search got stuck.
 
 The Windows launcher supports `--bank-compose`, `--outcome-learn`, and `--skill-switchboard`. You can verify the bundled board with Python.

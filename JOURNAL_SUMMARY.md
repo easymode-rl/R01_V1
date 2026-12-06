@@ -16,6 +16,10 @@
 | #0655–#0656 | Native elections discovered the right bank components and their external pin wiring. The two-component arm proved all six outputs, completed 960 sealed episodes, and passed independent component cuts and JSON reload. |
 | #0657 | Same-tick wiring from the first component into the second solved both serial controllers. The control stayed parallel. Cutting the serial edge broke only the counter output. |
 | #0658–#0659 | Promoted opt-in `--bank-compose` after copy, rollback, and live checks. Both saved v3 graphs proved exact and reproduced all 49,152 live sealed ticks on reload. Demo 5 reruns these proofs and the serial cut in Python. |
+| #0660 | The 29-cell Vulcan cascade checked all 256 flag combinations and caught 1,000/1,000 simulated extraction errors. Z3 proved that invalid forms cannot pass under the specified flags. Demo 7 replays the certified cascade. |
+| #0664 | The 83-cell Role #12 replaced 485 cells with equivalent results. Live CPU cycles fell 40.7% for the full chooser and 77.3% for numeric votes. |
+| #0668 | The 50-cell Role #21 cursor reduced six ticks to two. Live caller cycles fell 51.5%, and fixed-work Regulator CPU fell 20.7% while matching every slot ballot. |
+| #0669–#0671 | Saved components built a 10-cell divider, 9-cell square root, 13-cell circle test, and 15-cell signed PID controller. Divider and square root each matched all 65,536 cases. Z3 proved the circle result across all 16,777,216 triples. The PID reached the one-unit lock band on 256/256 simulated episodes versus 0/256 for P-only control. Demo 6 reloads all four skills. |
 
 ## The 10 Standing Rules of R01
 

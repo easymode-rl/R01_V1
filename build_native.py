@@ -13,6 +13,7 @@ TARGETS = {
         "core/RBC IDE/windows/native/rbc_sparse_executor.dll",
     SLOT + "binder-msg0252/transport.c": SLOT + "binder-msg0252/transport.dll",
     SLOT + "binder-msg0259/keypool259.c": SLOT + "binder-msg0259/keypool259.dll",
+    SLOT + "role12_0662.c": SLOT + "role12_0662.dll",
     SLOT + "cegis-msg0292/fresh.c": SLOT + "cegis-msg0292/bridge.dll",
     SLOT + "cegis-msg0296/composed.c": SLOT + "cegis-msg0296/bridge.dll",
     "native/program.c": "target/bridge/compose/program.dll",
@@ -46,7 +47,12 @@ def main():
             target = build / output
             target.parent.mkdir(parents=True, exist_ok=True)
             options = ["-shared", "-Wl,--export-all-symbols"] if target.suffix == ".dll" else []
-            flags = ["-O3", "-DPACK_PORTS"] if source.startswith("target/bridge/lifelong/") else ["-O2"]
+            flags = ["-O2"]
+            if source.startswith("target/bridge/lifelong/"):
+                flags = ["-O3", "-DPACK_PORTS"]
+            elif source in (SLOT + "role12_0662.c", SLOT + "cegis-msg0292/fresh.c",
+                            SLOT + "cegis-msg0296/composed.c"):
+                flags = ["-O3"]
             subprocess.run([compiler, *flags, "-s", *options, str(build / source), "-o", str(target)], check=True)
         build.rename(destination)
     print(f"Built {len(TARGETS)} native modules in {destination}")

@@ -1,0 +1,8 @@
+(declare-fun pin2 () Bool)
+(declare-fun pin1 () Bool)
+(declare-fun pin0 () Bool)
+(declare-fun pin6 () Bool)
+(assert (let ((a!1 (and pin1 (or pin0 (and pin2 (not pin6))))))
+(let ((a!2 (or (and pin2 (or (not pin0) pin1)) a!1)))
+  (distinct a!2 (ite pin0 pin1 pin2)))))
+(check-sat)

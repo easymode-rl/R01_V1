@@ -9,6 +9,8 @@ DEMOS = {
     "memory": "Outcome-trained recurrent memory",
     "ladder": "Four-level compounding ladder",
     "wiring": "Serial and parallel bank self-wiring",
+    "math_suite": "Arithmetic, geometry, and signed PID",
+    "vulcan": "Real-estate form consistency checks",
 }
 
 

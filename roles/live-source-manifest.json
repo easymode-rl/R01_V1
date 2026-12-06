@@ -1,0 +1,113 @@
+{
+  "roles": {
+    "12": {
+      "receipt": "0664",
+      "cells": 83,
+      "signed_wires": 2273,
+      "chooser_cycle_reduction_pct": 40.67,
+      "numeric_cycle_reduction_pct": 77.31
+    },
+    "21": {
+      "receipt": "0668",
+      "cells": 50,
+      "signed_wires": 210,
+      "ticks_per_advance": 2,
+      "caller_cycle_reduction_pct": 51.54,
+      "fixed_search_cpu_reduction_pct": 20.66
+    }
+  },
+  "sources": {
+    "core/R01/research/paid-action-margin/native-slot/cegis-msg0289/native289.py": {
+      "upstream_sha256": "e6fecfcf88e38ad821506c4e99ed3a6848ebd9a41adc6ea8609c3f4487b97627",
+      "export_sha256": "b0f1ef1e1253c310b89ef184e8e5df612506072aa05ff866be8c9d0ecdad6cf5"
+    },
+    "core/R01/research/paid-action-margin/native-slot/owned_component_choice_0220.py": {
+      "upstream_sha256": "64c66dfe17eade1860232d5c8597e83813876b887aec434cbbc18d9257adcf4f",
+      "export_sha256": "64c66dfe17eade1860232d5c8597e83813876b887aec434cbbc18d9257adcf4f"
+    },
+    "core/R01/research/paid-action-margin/native-slot/role12_0662.py": {
+      "upstream_sha256": "e8288efe064e20c34b59d1d980d9c75d3c1286f00d2f3fd014517d013c7f13fe",
+      "export_sha256": "e8288efe064e20c34b59d1d980d9c75d3c1286f00d2f3fd014517d013c7f13fe"
+    },
+    "core/R01/research/paid-action-margin/native-slot/role12_0662.json": {
+      "upstream_sha256": "707c76025b7ba78a5a73ca39f63d2ae6f69cceccafd1e74bda1888aa5c861f63",
+      "export_sha256": "707c76025b7ba78a5a73ca39f63d2ae6f69cceccafd1e74bda1888aa5c861f63"
+    },
+    "core/R01/research/paid-action-margin/native-slot/cegis-msg0289/bridge.c": {
+      "upstream_sha256": "89e2ae548236dfee622f671a398bf41044177c9c91777975d3fabe097c860f5a",
+      "export_sha256": "89e2ae548236dfee622f671a398bf41044177c9c91777975d3fabe097c860f5a"
+    },
+    "core/R01/research/paid-action-margin/native-slot/cegis-msg0290/sweep.c": {
+      "upstream_sha256": "0be044d8a391bba275d3103221f16510cc07d68e524543fab3b0860d2803acf7",
+      "export_sha256": "0be044d8a391bba275d3103221f16510cc07d68e524543fab3b0860d2803acf7"
+    },
+    "core/R01/research/paid-action-margin/native-slot/cegis-msg0296/composed.c": {
+      "upstream_sha256": "90c9688847c0a88f7537a80de6a9e58f51ebfbb428de9a91c1387cbe5e955f34",
+      "export_sha256": "90c9688847c0a88f7537a80de6a9e58f51ebfbb428de9a91c1387cbe5e955f34"
+    },
+    "core/R01/native-source/role21_0666.h": {
+      "upstream_sha256": "11a67c3d304e9e5b4e4b64d57f1a6f17e015e68f4547bfa0aad07d8cc94cc820",
+      "export_sha256": "11a67c3d304e9e5b4e4b64d57f1a6f17e015e68f4547bfa0aad07d8cc94cc820"
+    },
+    "core/R01/native-source/role21_0666.json": {
+      "upstream_sha256": "86ea29236be2339b2ff9012418aab41d60256e597d9f08ccb9d401812eb530f2",
+      "export_sha256": "86ea29236be2339b2ff9012418aab41d60256e597d9f08ccb9d401812eb530f2"
+    },
+    "core/R01/native-source/workbench_state_builder.h": {
+      "upstream_sha256": "d842d96e5fae082e833ac93f439be1a511a4d782bd350274f7e6a174132640cf",
+      "export_sha256": "d842d96e5fae082e833ac93f439be1a511a4d782bd350274f7e6a174132640cf"
+    },
+    "core/R01/native-source/workbench_native_forecast.h": {
+      "upstream_sha256": "80b3fde64ef38348a7816823f408c38f02b6a3f4f4cbe1b4c2b7c7f964b180fa",
+      "export_sha256": "80b3fde64ef38348a7816823f408c38f02b6a3f4f4cbe1b4c2b7c7f964b180fa"
+    },
+    "core/R01/native-source/workbench_refinement.h": {
+      "upstream_sha256": "8f164c5aaacc524a2c69b2e264210bbb9b3b8ffebbf12cec579b9e240736e284",
+      "export_sha256": "8f164c5aaacc524a2c69b2e264210bbb9b3b8ffebbf12cec579b9e240736e284"
+    },
+    "core/R01/native-source/workbench_random_address.h": {
+      "upstream_sha256": "cfe0383e894c826063d3a3c9fca7282cccff772c62c60075708e96ef76999563",
+      "export_sha256": "cfe0383e894c826063d3a3c9fca7282cccff772c62c60075708e96ef76999563"
+    },
+    "core/R01/native-source/workbench_history_words.h": {
+      "upstream_sha256": "716b2be1e032134e16a23d1e94f1225c45450b7b79ada963d64afcdf8c34b68b",
+      "export_sha256": "716b2be1e032134e16a23d1e94f1225c45450b7b79ada963d64afcdf8c34b68b"
+    },
+    "core/R01/native-source/workbench_signature.h": {
+      "upstream_sha256": "e1a62c55708d0993a93faa6ed4514bba76a8b915d5c1c8d4f2736ca0303bfe29",
+      "export_sha256": "e1a62c55708d0993a93faa6ed4514bba76a8b915d5c1c8d4f2736ca0303bfe29"
+    },
+    "core/R01/native-source/workbench_transition_memory.h": {
+      "upstream_sha256": "dd18f8f0edb2114e2ef0840bd9284993ea055ef3cf6d2e03e527bd1d17b662f9",
+      "export_sha256": "dd18f8f0edb2114e2ef0840bd9284993ea055ef3cf6d2e03e527bd1d17b662f9"
+    },
+    "core/R01/native-source/workbench_question_agenda.h": {
+      "upstream_sha256": "a9cc6ce688824a8e164745f6b8e0f56f666703719af4d8f8e180f110a42b1bfe",
+      "export_sha256": "a9cc6ce688824a8e164745f6b8e0f56f666703719af4d8f8e180f110a42b1bfe"
+    },
+    "core/R01/native-source/workbench_state_bank.h": {
+      "upstream_sha256": "b29bef122b93f13bf7a619df6ea7751b31a344cf05e3d4c39cc8817efd0b98ce",
+      "export_sha256": "b29bef122b93f13bf7a619df6ea7751b31a344cf05e3d4c39cc8817efd0b98ce"
+    },
+    "core/R01/native-source/workbench_lesson_control.h": {
+      "upstream_sha256": "d001d9244fb7e87298dcda8646816b5484b87976f43d23c52e3a6c5faf1c4a22",
+      "export_sha256": "d001d9244fb7e87298dcda8646816b5484b87976f43d23c52e3a6c5faf1c4a22"
+    },
+    "core/R01/research/paid-action-margin/native-slot/role12_0662.c": {
+      "archive": "0662",
+      "export_sha256": "1ecb88d0bee561f7b39d4138aa20bcce765665be932adc658625340421e693b0"
+    },
+    "roles/12-component-choice.json": {
+      "upstream_sha256": "707c76025b7ba78a5a73ca39f63d2ae6f69cceccafd1e74bda1888aa5c861f63",
+      "export_sha256": "707c76025b7ba78a5a73ca39f63d2ae6f69cceccafd1e74bda1888aa5c861f63"
+    },
+    "roles/21-closure-scan-cursor.json": {
+      "upstream_sha256": "86ea29236be2339b2ff9012418aab41d60256e597d9f08ccb9d401812eb530f2",
+      "export_sha256": "86ea29236be2339b2ff9012418aab41d60256e597d9f08ccb9d401812eb530f2"
+    },
+    "roles/21-qualification.json": {
+      "upstream_sha256": "7ad31b123d0940107ef15db3d1f84a9af63fdd45b28ca8848c112543da024274",
+      "export_sha256": "7ad31b123d0940107ef15db3d1f84a9af63fdd45b28ca8848c112543da024274"
+    }
+  }
+}
