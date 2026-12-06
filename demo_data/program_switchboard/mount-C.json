@@ -1,0 +1,765 @@
+{
+  "stage": "C",
+  "programs": [
+    {
+      "slot": 0,
+      "task": "remainder",
+      "origin": "0674",
+      "archive_skill": "remainder-B",
+      "sha256": "d330e68ff4bd0010e78ea67c8b72728516c384f6b2041e6ce8a40439cbdd5407",
+      "file": "library/skills/0.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          1,
+          0,
+          3,
+          0
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ]
+      ],
+      "cases": 61440
+    },
+    {
+      "slot": 1,
+      "task": "additive",
+      "origin": "0674",
+      "archive_skill": "additive-B",
+      "sha256": "5acb230034c773907a9d012bcb02677462d1152118c0d2246bce083d7ff374a7",
+      "file": "library/skills/1.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          3,
+          0,
+          0,
+          256
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ]
+      ],
+      "cases": 60928
+    },
+    {
+      "slot": 2,
+      "task": "power",
+      "origin": "0674",
+      "archive_skill": "power-B",
+      "sha256": "fd99bea4a1a465af621ef21e449a962bbcb5cb85890c02019c810279f9a92c41",
+      "file": "library/skills/2.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          3,
+          0,
+          0,
+          256
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ]
+      ],
+      "cases": 65024
+    },
+    {
+      "slot": 3,
+      "task": "gcd",
+      "origin": "0675",
+      "archive_skill": "gcd-3",
+      "sha256": "34157452d1ce1fe9303cb5e38cf4b099ccfa7aa26083aeb10ee3c3187857932b",
+      "file": "library/skills/3.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "cases": 38093
+    },
+    {
+      "slot": 4,
+      "task": "divmod",
+      "origin": "0675",
+      "archive_skill": "divmod-3",
+      "sha256": "20f6808239cb01cc3cfe65bc2cc819fd904dcb3e04bb630f87b3aa0e1d074a9d",
+      "file": "library/skills/4.json",
+      "b_initial": 0,
+      "sensors": [
+        [
+          1,
+          0,
+          3,
+          0
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          1,
+          4
+        ]
+      ],
+      "cases": 61312
+    },
+    {
+      "slot": 5,
+      "task": "fibonacci",
+      "origin": "0675",
+      "archive_skill": "fibonacci-3",
+      "sha256": "5c87e5d759501539d08d40d694d1ce670482344406c1475e7e00a5d816abb426",
+      "file": "library/skills/5.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          4,
+          0,
+          1,
+          256
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "cases": 65025
+    },
+    {
+      "slot": 6,
+      "task": "mod-double",
+      "origin": "0676",
+      "archive_skill": "mod-double-3",
+      "sha256": "52a07fae7d3502a682fe32153a7fd409c80090d864d1a24ae774a1dda28fde90",
+      "file": "library/skills/6.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          128
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cases": 61057
+    },
+    {
+      "slot": 7,
+      "task": "divmod-double-a",
+      "origin": "0677",
+      "archive_skill": "divmod-double-a-3",
+      "sha256": "bbcc4e38d784c746b1c0dba7ed3bfd8a96e37d37917686097d4377519eddc141",
+      "file": "library/skills/7.json",
+      "b_initial": 0,
+      "sensors": [
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          128
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cases": 60126
+    },
+    {
+      "slot": 8,
+      "task": "sawtooth",
+      "origin": "0677",
+      "archive_skill": "sawtooth-3",
+      "sha256": "40d12abce6d0bd4913dce28547a428a203463eb17037a62672ffc5904e40db24",
+      "file": "library/skills/8.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          1,
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          32
+        ],
+        [
+          3,
+          0,
+          0,
+          64
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "cases": 10063
+    },
+    {
+      "slot": 9,
+      "task": "fib-unwind",
+      "origin": "0677",
+      "archive_skill": "fib-unwind-3",
+      "sha256": "b8882f88745358cab1af115a240936ca555637ede2fcfdf5f0f49056f0b18bbb",
+      "file": "library/skills/9.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          1,
+          64
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "cases": 2848
+    },
+    {
+      "slot": 10,
+      "task": "square-plus",
+      "origin": "0672",
+      "archive_skill": "square-plus-B",
+      "sha256": "1aaf6a689ef9830a75f2b1c82343e1bfed4a4fb5b9886ce624f729ab8cce90d4",
+      "file": "library/skills/10.json",
+      "b_initial": 1,
+      "sensors": [],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ]
+      ],
+      "cases": 65536,
+      "fixed_horizon": 4
+    },
+    {
+      "slot": 11,
+      "task": "square-minus",
+      "origin": "0672",
+      "archive_skill": "square-minus-B",
+      "sha256": "bf6df23e265861d4272edbc5f820432e8c50a556354848bcab79f9580ab67399",
+      "file": "library/skills/11.json",
+      "b_initial": 1,
+      "sensors": [],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ]
+      ],
+      "cases": 65536,
+      "fixed_horizon": 4
+    },
+    {
+      "slot": 12,
+      "task": "sum-product-minus",
+      "origin": "0672",
+      "archive_skill": "sum-product-minus-B",
+      "sha256": "6bc2525cbd02d66d52ca914081907bddde10b44c7637ebe8a6ad9c82b481dcfe",
+      "file": "library/skills/12.json",
+      "b_initial": 1,
+      "sensors": [],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ]
+      ],
+      "cases": 65536,
+      "fixed_horizon": 4
+    },
+    {
+      "slot": 13,
+      "task": "input-branch",
+      "origin": "0673",
+      "archive_skill": "input-branch-B",
+      "sha256": "36c43c7e921b5f8a2f883b446d6dc472558f3e69fcd3112d046fcc56f7c46870",
+      "file": "library/skills/13.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          1,
+          0,
+          3,
+          0
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ]
+      ],
+      "cases": 65536,
+      "fixed_horizon": 4
+    },
+    {
+      "slot": 14,
+      "task": "result-branch",
+      "origin": "0673",
+      "archive_skill": "result-branch-B",
+      "sha256": "84837a7dbf43aa824bc4df7e646caee18ab32577f7b64c9fe0f616ad4058ffe5",
+      "file": "library/skills/14.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          3,
+          0,
+          0,
+          256
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ]
+      ],
+      "cases": 65536,
+      "fixed_horizon": 4
+    },
+    {
+      "slot": 15,
+      "task": "conditional-loop",
+      "origin": "0673",
+      "archive_skill": "conditional-loop-B",
+      "sha256": "655b2babc260d56c6d4e38af0e6f3c817ccf01b4ab319eb837f268f27bd194c2",
+      "file": "library/skills/15.json",
+      "b_initial": 1,
+      "sensors": [
+        [
+          1,
+          0,
+          3,
+          0
+        ]
+      ],
+      "ops": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ]
+      ],
+      "cases": 65536,
+      "fixed_horizon": 4
+    }
+  ],
+  "organs": {
+    "adder": {
+      "file": "library/math/adder.json",
+      "sha256": "97a0b4db32d2178d9fe26f2e13330e7ffb1b1a835661e06d4bed73a6aef7af6f",
+      "source": "msg0625/adder/B/result.json"
+    },
+    "subtractor": {
+      "file": "library/math/subtractor.json",
+      "sha256": "7b5aafbe0a94f540cf50355858b703d458b73a6d80982dc1b9925810b7451994",
+      "source": "msg0626/subtract/B/result.json"
+    },
+    "byte-multiplier": {
+      "file": "library/math/byte-multiplier.json",
+      "sha256": "83690459ffce3fefd02832da4bb4b8042679ee75ee11639db177e2cf68cbfadb",
+      "source": "msg0641/circuit.json"
+    }
+  }
+}

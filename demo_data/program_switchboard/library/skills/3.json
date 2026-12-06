@@ -1,0 +1,81 @@
+{
+  "schema": "r01-two-register-conductor",
+  "version": 1,
+  "task": "gcd",
+  "arm": 3,
+  "pins": [
+    "run_enable",
+    "a_ge_b",
+    "b_ge_a"
+  ],
+  "live_flags": true,
+  "initial_state": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "ticks": 16,
+  "readout": {
+    "done": 2,
+    "op1": 1,
+    "op0": 0
+  },
+  "threshold_rows": [
+    [
+      -1,
+      [
+        [
+          -3,
+          -1
+        ]
+      ]
+    ],
+    [
+      -1,
+      [
+        [
+          -2,
+          -1
+        ]
+      ]
+    ],
+    [
+      1,
+      [
+        [
+          -2,
+          1
+        ],
+        [
+          -3,
+          1
+        ]
+      ]
+    ],
+    [
+      0,
+      []
+    ],
+    [
+      0,
+      []
+    ],
+    [
+      0,
+      []
+    ]
+  ],
+  "organs": {
+    "adder": {
+      "file": "adder.json",
+      "sha256": "97a0b4db32d2178d9fe26f2e13330e7ffb1b1a835661e06d4bed73a6aef7af6f"
+    },
+    "subtractor": {
+      "file": "subtractor.json",
+      "sha256": "7b5aafbe0a94f540cf50355858b703d458b73a6d80982dc1b9925810b7451994"
+    }
+  }
+}

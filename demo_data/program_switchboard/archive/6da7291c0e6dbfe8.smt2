@@ -1,0 +1,15 @@
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun input_y () (_ BitVec 8))
+(declare-fun input_x () (_ BitVec 8))
+(assert
+ (let ((?x246 ((_ zero_extend 8) input_y)))
+(let ((?x229 ((_ zero_extend 8) input_x)))
+(let ((?x268 (bvmul ?x229 ?x229)))
+(let ((?x445 (bvadd ?x268 ?x246)))
+(let ((?x236 (bvsub ?x268 ?x246)))
+(let ((?x7 (ite (bvuge ?x268 (_ bv256 16)) ?x236 ?x445)))
+(let (($x2472 (= ((_ extract 15 8) (bvmul (concat (_ bv0 8) input_x) (concat (_ bv0 8) input_x))) (_ bv0 8))))
+(let (($x433 (not $x2472)))
+(or (and $x2472 (and (distinct ?x445 ?x7) true)) (and $x433 (and (distinct ?x236 ?x7) true))))))))))))
+(check-sat)

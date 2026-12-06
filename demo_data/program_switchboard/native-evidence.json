@@ -1,0 +1,500 @@
+{
+  "native": {
+    "programs": {
+      "0": {
+        "exact": 61440,
+        "total": 61440,
+        "sha256": "a0610351f4b08658ce7d9c00fd1aa97f94f624e7261b76d409de0d03c636cf1a"
+      },
+      "1": {
+        "exact": 60928,
+        "total": 60928,
+        "sha256": "5f8d44b757a7115477eed5600b8155f2b08f9e26f09c804687e27d57818d4087"
+      },
+      "2": {
+        "exact": 65024,
+        "total": 65024,
+        "sha256": "a31a904859b99c66e4c6ec31dd74bbf7da633061a542b73571ff54dba9be6e64"
+      },
+      "3": {
+        "exact": 38093,
+        "total": 38093,
+        "sha256": "185c4dbc15f57cae6164102a2a2358dc39887a5d4feace09f968b2bfd80f1948"
+      },
+      "4": {
+        "exact": 61312,
+        "total": 61312,
+        "sha256": "30235f453dfe38d1fb116992dd874b5b2b5d99cc553571a799d8bf9eb93cee36"
+      },
+      "5": {
+        "exact": 65025,
+        "total": 65025,
+        "sha256": "ad5ca6da09ae158aac7db3735ee3cced2469227bbbf5b1e12503fc719398881b"
+      },
+      "6": {
+        "exact": 61057,
+        "total": 61057,
+        "sha256": "d3ad3b438702adb0879c6f747eb0692990bdbadf8fc40ea7b00c8b4c9672ab82"
+      },
+      "7": {
+        "exact": 60126,
+        "total": 60126,
+        "sha256": "da73a87b5989dad341d3e4504406767a6ff3c3eb10ec9898e7d0ba4b6e660bd1"
+      },
+      "8": {
+        "exact": 10063,
+        "total": 10063,
+        "sha256": "80cb9213d4fe100b968f21569c63d36f88c23cd30817c9cd5c42b60776ef53dc"
+      },
+      "9": {
+        "exact": 2848,
+        "total": 2848,
+        "sha256": "377a8066c23478f2cca3ea85a183e8466006a157925b813c14797b14b98d8aaa"
+      },
+      "10": {
+        "exact": 65536,
+        "total": 65536,
+        "sha256": "aa656a452c64e1a93f8abccf93312603b2346c464a4803b97d251bbd894c09b5"
+      },
+      "11": {
+        "exact": 65536,
+        "total": 65536,
+        "sha256": "a6056b81d05697530bea0670f2da32f006362f638d95390fe23e72157f23b82f"
+      },
+      "12": {
+        "exact": 65536,
+        "total": 65536,
+        "sha256": "2685d2c594836d98b7c660b8330e7bbf14e8ebbc582fa9ede1aa1025029df260"
+      },
+      "13": {
+        "exact": 65536,
+        "total": 65536,
+        "sha256": "1e56bdf3761f9854ea67c897054223c9708f9c18c17e062536c94d5d3e4cf6b3"
+      },
+      "14": {
+        "exact": 65536,
+        "total": 65536,
+        "sha256": "5e7b27d0a88d9f45a565857a0477a05c7a9688e634ab6dd640d4c4dc8fd8b9fa"
+      },
+      "15": {
+        "exact": 65536,
+        "total": 65536,
+        "sha256": "0388607fcd27f9bc33a583d832a544e5da384144f43f4c3b8c34fc5e81a97da6"
+      }
+    },
+    "exact": 879132,
+    "total": 879132,
+    "call_matrix": [
+      [
+        125062,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        181758,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        136448,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        456503,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        173898,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        187227,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        252449,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        287053,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90262,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        34614,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        262144,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        262144,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        262144,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        262144,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        262144,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        262144
+      ]
+    ],
+    "characters_sha256": "61ffe3aa721d0d041ab3785d24d9e7822ae97afa367f8afa610fc39e19b68935",
+    "router_ticks": 1758264,
+    "controller_ticks": 3498138,
+    "math_ticks": 388222912,
+    "flag_ticks": 82798364,
+    "dispatched": 2553470,
+    "halts": 485916,
+    "active_cells": 28845742,
+    "vacant": 0,
+    "sleeping_calls": 0,
+    "hold_ticks": 458752,
+    "fixed_completions": 393216,
+    "idle": {
+      "ids": [],
+      "conductor_ticks": 0
+    }
+  },
+  "old_traces": {
+    "0": {
+      "exact": 61440,
+      "total": 61440,
+      "sha256": "a0610351f4b08658ce7d9c00fd1aa97f94f624e7261b76d409de0d03c636cf1a"
+    },
+    "1": {
+      "exact": 60928,
+      "total": 60928,
+      "sha256": "5f8d44b757a7115477eed5600b8155f2b08f9e26f09c804687e27d57818d4087"
+    },
+    "2": {
+      "exact": 65024,
+      "total": 65024,
+      "sha256": "a31a904859b99c66e4c6ec31dd74bbf7da633061a542b73571ff54dba9be6e64"
+    },
+    "3": {
+      "exact": 38093,
+      "total": 38093,
+      "sha256": "185c4dbc15f57cae6164102a2a2358dc39887a5d4feace09f968b2bfd80f1948"
+    },
+    "4": {
+      "exact": 61312,
+      "total": 61312,
+      "sha256": "30235f453dfe38d1fb116992dd874b5b2b5d99cc553571a799d8bf9eb93cee36"
+    },
+    "5": {
+      "exact": 65025,
+      "total": 65025,
+      "sha256": "ad5ca6da09ae158aac7db3735ee3cced2469227bbbf5b1e12503fc719398881b"
+    },
+    "6": {
+      "exact": 61057,
+      "total": 61057,
+      "sha256": "d3ad3b438702adb0879c6f747eb0692990bdbadf8fc40ea7b00c8b4c9672ab82"
+    },
+    "7": {
+      "exact": 60126,
+      "total": 60126,
+      "sha256": "da73a87b5989dad341d3e4504406767a6ff3c3eb10ec9898e7d0ba4b6e660bd1"
+    },
+    "8": {
+      "exact": 10063,
+      "total": 10063,
+      "sha256": "80cb9213d4fe100b968f21569c63d36f88c23cd30817c9cd5c42b60776ef53dc"
+    },
+    "9": {
+      "exact": 2848,
+      "total": 2848,
+      "sha256": "377a8066c23478f2cca3ea85a183e8466006a157925b813c14797b14b98d8aaa"
+    }
+  },
+  "protected": {
+    "library/skills/0.json": "d330e68ff4bd0010e78ea67c8b72728516c384f6b2041e6ce8a40439cbdd5407",
+    "library/skills/1.json": "5acb230034c773907a9d012bcb02677462d1152118c0d2246bce083d7ff374a7",
+    "library/skills/2.json": "fd99bea4a1a465af621ef21e449a962bbcb5cb85890c02019c810279f9a92c41",
+    "library/skills/3.json": "34157452d1ce1fe9303cb5e38cf4b099ccfa7aa26083aeb10ee3c3187857932b",
+    "library/skills/4.json": "20f6808239cb01cc3cfe65bc2cc819fd904dcb3e04bb630f87b3aa0e1d074a9d",
+    "library/skills/5.json": "5c87e5d759501539d08d40d694d1ce670482344406c1475e7e00a5d816abb426",
+    "library/skills/6.json": "52a07fae7d3502a682fe32153a7fd409c80090d864d1a24ae774a1dda28fde90",
+    "library/skills/7.json": "bbcc4e38d784c746b1c0dba7ed3bfd8a96e37d37917686097d4377519eddc141",
+    "library/skills/8.json": "40d12abce6d0bd4913dce28547a428a203463eb17037a62672ffc5904e40db24",
+    "library/skills/9.json": "b8882f88745358cab1af115a240936ca555637ede2fcfdf5f0f49056f0b18bbb",
+    "library/math/adder.json": "97a0b4db32d2178d9fe26f2e13330e7ffb1b1a835661e06d4bed73a6aef7af6f",
+    "library/math/subtractor.json": "7b5aafbe0a94f540cf50355858b703d458b73a6d80982dc1b9925810b7451994",
+    "library/math/byte-multiplier.json": "83690459ffce3fefd02832da4bb4b8042679ee75ee11639db177e2cf68cbfadb"
+  },
+  "benchmarks": {
+    "routing_and_conductor": {
+      "sparse": 1011.0134887695312,
+      "always": 11852.970275878906,
+      "percent_saved": 91.47037860352212,
+      "wins": 16,
+      "sparse_cells": 40.5545654296875,
+      "always_cells": 507.26708984375
+    },
+    "end_to_end": {
+      "sparse": 57536.81823730469,
+      "always": 68506.27227783203,
+      "percent_saved": 16.01233533192399,
+      "wins": 16,
+      "sparse_cells": 40.5545654296875,
+      "always_cells": 507.26708984375
+    },
+    "queries": 16384
+  },
+  "cut_samples": {
+    "7": [
+      0,
+      1,
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "15": [
+      2,
+      1,
+      [
+        0,
+        1,
+        4
+      ]
+    ]
+  }
+}

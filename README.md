@@ -1,4 +1,4 @@
-# R01 v1.3 · #0668 source release
+# R01 v1.4 · 16-program switchboard
 
 R01 builds and reuses small circuits on a regular home PC. Each cell adds its connected inputs, checks a threshold, and outputs a bit. Feeding some of those bits back gives the circuit memory. Once R01 learns a circuit, it can save the weights and use that circuit in another task.
 
@@ -29,6 +29,14 @@ The switchboard keeps its skill library on disk. It runs the routers when a stag
 
 The lifelong board added a learned reactor and cleared 256/256 four-stage missions with zero calls to 60 distractors. Z3 checked every stage order and legal disturbance history. All 56 protected skills and seven shelf routers kept their SHA-256 hashes, and all 20,223 original mission ticks matched. The cycle savings come from the matched native run. The compiler-free demo checks the same traces and counts active cells on your machine. The 5-skill benchmark used a different mission and explicit context inputs.
 
+## Program Conductors
+
+The Conductors in #0672–#0674 learned four-tick algebra, branches driven by live register flags, and variable-length loops that signal when to stop. Training used terminal outcomes. #0675–#0677 added two-register algorithms, chained phases, and three tasks for which Z3 ruled out even an arbitrary one-bit controller. The winning circuits on those three tasks used two feedback bits.
+
+#0678 expanded a four-cell Program Router from eight frozen Conductors to ten. #0679 filled all 16 slots while preserving the ten previous conductors and three math organs byte-for-byte. The expanded board matched all 879,132 valid native queries with no calls to an unselected Conductor. On a matched 16,384-query panel, on-demand dispatch saved 91.47% of native routing and Conductor cycles and 16.01% end-to-end versus ticking all 16. Both arms ran the same arithmetic and sensors.
+
+Demo 8 independently replays the frozen graphs in Python and compares complete trace hashes against that native run. It reruns the component proofs, proves stable routing through blank clocks, and checks the Router and sample Conductor cuts. The cycle figures above are archived native measurements.
+
 ## Run the demos
 
 Use Python 3.10 or newer. From the repository folder, install Z3 once.
@@ -46,8 +54,9 @@ python -m pip install z3-solver
 | `python -B run_demo.py wiring` | Checks the 160-state Packet-Batch Counter and a parallel code gate. Cuts the serial wire and shows the first wrong output. |
 | `python -B run_demo.py math_suite` | Checks every byte division and 16-bit square root, sealed circle boundaries, and a simulated PID controller that locks in 256/256 episodes versus 0/256 for P-only control. |
 | `python -B run_demo.py vulcan` | Checks all 256 combinations of eight form flags, catches 1,000 simulated extraction errors, and proves the approval rule. |
+| `python -B run_demo.py program_switchboard` | Checks all 16 saved Conductors, 879,132 valid queries, stable Router hold, causal cuts, and fresh JSON reload. |
 
-Run all seven with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
+Run all eight with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
 
 ## Explore the source
 
