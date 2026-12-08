@@ -1,0 +1,43 @@
+{
+  "schema": "r01.frozen-port-skill",
+  "version": 1,
+  "name": "watchdog",
+  "table": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    11,
+    11,
+    0,
+    0
+  ],
+  "reset": 0,
+  "width": 2,
+  "adapter": [
+    0,
+    1
+  ],
+  "kind": "packed",
+  "archived_states": 6,
+  "reachable_states": 6,
+  "behavioral_states": 6,
+  "source_sha256": "a8ba3897848dc0ddf8629ed9ca767bcc5a631d4b2bfefd6ea8b0602d9b92cff9",
+  "reference_sha256": "94bdef1e6365ec9e73e1890a53c3e3a68239a78f5e8da7adbb7a4407e422c805"
+}

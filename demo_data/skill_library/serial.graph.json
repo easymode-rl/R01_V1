@@ -1,0 +1,75 @@
+{
+  "format": "r01.threshold_graph",
+  "version": 3,
+  "bank_interface": "frozen-port-skill-v1",
+  "inputs": [
+    "p0",
+    "p1",
+    "p2",
+    "p3"
+  ],
+  "bank_nodes": [
+    {
+      "id": "brick1_out",
+      "type": "bank_component",
+      "private_reset": 0,
+      "component_hash": "aff7236a74e2fc9d799b6a551f8fd3e83230cab9e84fe214463d9c8d199c0ba2",
+      "input_pins": [
+        "p2",
+        "p0"
+      ]
+    },
+    {
+      "id": "brick2_out",
+      "type": "bank_component",
+      "private_reset": 0,
+      "component_hash": "4283523e41908ad3fbd291451c7329d9577d6182cf0f257a0423179f4d661ae2",
+      "input_pins": [
+        "brick1_out",
+        "p3"
+      ]
+    },
+    {
+      "id": "brick3_out",
+      "type": "bank_component",
+      "private_reset": 0,
+      "component_hash": "277d608778632079e4bab607818e1bd0b14335675879d0d65f219b3fe6f64102",
+      "input_pins": [
+        "brick2_out",
+        "p1"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "y0",
+      "type": "threshold",
+      "threshold": 0,
+      "signed_wires": [
+        [
+          "brick1_out",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "y1",
+      "type": "threshold",
+      "threshold": 0,
+      "signed_wires": [
+        [
+          "brick2_out",
+          1
+        ],
+        [
+          "brick3_out",
+          1
+        ]
+      ]
+    }
+  ],
+  "outputs": {
+    "y0": "y0",
+    "y1": "y1"
+  }
+}

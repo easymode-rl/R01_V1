@@ -1,0 +1,31 @@
+{
+  "schema": "r01.frozen-port-skill",
+  "version": 1,
+  "name": "mod3",
+  "table": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    4,
+    1,
+    1,
+    4,
+    1,
+    1,
+    1
+  ],
+  "reset": 0,
+  "width": 2,
+  "adapter": [
+    0,
+    1
+  ],
+  "kind": "deep",
+  "archived_states": 3,
+  "reachable_states": 3,
+  "behavioral_states": 3,
+  "source_sha256": "0f5451ae372ede1bc8e523239b7214d5de1ff1acc19234727b45642fadad8819",
+  "reference_sha256": "cc052371dfc63054a0b9b43c8cd58ef560f76784d3309ff64af1a443cdfb0d27"
+}

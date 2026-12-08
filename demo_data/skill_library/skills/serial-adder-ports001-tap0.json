@@ -1,0 +1,29 @@
+{
+  "schema": "r01.frozen-port-skill",
+  "version": 1,
+  "name": "serial-adder-ports001-tap0",
+  "table": [
+    0,
+    2,
+    0,
+    0,
+    1,
+    3,
+    0,
+    0
+  ],
+  "reset": 0,
+  "width": 3,
+  "adapter": [
+    0,
+    0,
+    1
+  ],
+  "tap": -1,
+  "kind": "deep",
+  "archived_states": 2,
+  "reachable_states": 2,
+  "behavioral_states": 2,
+  "source_sha256": "97a0b4db32d2178d9fe26f2e13330e7ffb1b1a835661e06d4bed73a6aef7af6f",
+  "reference_sha256": "cb9d235ff480482c42de43bc8d2280d8c0178b0a1c3f381a3556184993a3a304"
+}

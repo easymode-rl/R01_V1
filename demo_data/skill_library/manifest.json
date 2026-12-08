@@ -1,0 +1,718 @@
+{
+  "schema": "r01-hierarchical-demo-v1",
+  "protected": [
+    "serial-subtractor-ports301-tap0",
+    "alu-4bit-ports301-tap0",
+    "detector-8bit-ports01-tap8",
+    "watchdog",
+    "mod4-up-down-ports031-tap0",
+    "mod4-up-down-ports001-tap0",
+    "ud8-low-ports012-tap0",
+    "mod64-ports031-tap0",
+    "alu12-mid-ports01-tap4",
+    "alu-4bit-ports031-tap3",
+    "alu-4bit-ports031-tap2",
+    "serial-subtractor",
+    "mod6",
+    "alu12-mid-ports01-tap3",
+    "bcd-decade-ports01-tap3",
+    "alu-4bit-ports001-tap2",
+    "mod16-ports012-tap3",
+    "alu-4bit-ports001-tap0",
+    "alu-4bit-ports301-tap1",
+    "serial-adder-ports001-tap0",
+    "mod5",
+    "mod4-up-down",
+    "running-parity-ports010-tap0",
+    "mod64",
+    "mod16-ports031-tap3",
+    "mod16-ports012-tap2",
+    "mod64-ports012-tap0",
+    "alu-4bit",
+    "alu-4bit-ports012-tap1",
+    "alu12-mid-ports01-tap2",
+    "ud8-low-ports301-tap0",
+    "detector-8bit-ports01-tap5",
+    "alu-4bit-ports031-tap0",
+    "serial-adder-ports010-tap0",
+    "running-parity",
+    "detector-1011-ports01-tap3",
+    "mod16-ports301-tap2",
+    "mod16-ports031-tap0",
+    "bcd-decade-ports01-tap2",
+    "serial-adder",
+    "alu-4bit-ports301-tap2",
+    "detector-8bit-ports01-tap6",
+    "detector-1011",
+    "alu-4bit-ports010-tap0",
+    "mod4-up-down-ports010-tap0",
+    "alu-4bit-ports001-tap3",
+    "detector-8bit",
+    "carry-glue",
+    "alu-4bit-ports012-tap3",
+    "alu-4bit-ports012-tap2",
+    "serial-subtractor-ports010-tap0",
+    "detector-8bit-ports01-tap7",
+    "running-parity-ports031-tap0",
+    "alu-low-carry",
+    "mod16",
+    "detector-1011-ports01-tap4",
+    "serial-adder-ports031-tap0",
+    "mod16-ports031-tap2",
+    "mod16-ports012-tap0",
+    "mod3",
+    "serial-subtractor-ports031-tap0",
+    "mod16-ports010-tap3",
+    "bcd-decade-ports01-tap4",
+    "bcd-decade",
+    "skill-065"
+  ],
+  "order": [
+    "serial-subtractor-ports301-tap0",
+    "alu-4bit-ports301-tap0",
+    "detector-8bit-ports01-tap8",
+    "watchdog",
+    "mod4-up-down-ports031-tap0",
+    "mod4-up-down-ports001-tap0",
+    "ud8-low-ports012-tap0",
+    "mod64-ports031-tap0",
+    "alu12-mid-ports01-tap4",
+    "alu-4bit-ports031-tap3",
+    "alu-4bit-ports031-tap2",
+    "serial-subtractor",
+    "mod6",
+    "alu12-mid-ports01-tap3",
+    "bcd-decade-ports01-tap3",
+    "alu-4bit-ports001-tap2",
+    "mod16-ports012-tap3",
+    "alu-4bit-ports001-tap0",
+    "alu-4bit-ports301-tap1",
+    "serial-adder-ports001-tap0",
+    "mod5",
+    "mod4-up-down",
+    "running-parity-ports010-tap0",
+    "mod64",
+    "mod16-ports031-tap3",
+    "mod16-ports012-tap2",
+    "mod64-ports012-tap0",
+    "alu-4bit",
+    "alu-4bit-ports012-tap1",
+    "alu12-mid-ports01-tap2",
+    "ud8-low-ports301-tap0",
+    "detector-8bit-ports01-tap5",
+    "alu-4bit-ports031-tap0",
+    "serial-adder-ports010-tap0",
+    "running-parity",
+    "detector-1011-ports01-tap3",
+    "mod16-ports301-tap2",
+    "mod16-ports031-tap0",
+    "bcd-decade-ports01-tap2",
+    "serial-adder",
+    "alu-4bit-ports301-tap2",
+    "detector-8bit-ports01-tap6",
+    "detector-1011",
+    "alu-4bit-ports010-tap0",
+    "mod4-up-down-ports010-tap0",
+    "alu-4bit-ports001-tap3",
+    "detector-8bit",
+    "carry-glue",
+    "alu-4bit-ports012-tap3",
+    "alu-4bit-ports012-tap2",
+    "serial-subtractor-ports010-tap0",
+    "detector-8bit-ports01-tap7",
+    "running-parity-ports031-tap0",
+    "alu-low-carry",
+    "mod16",
+    "detector-1011-ports01-tap4",
+    "serial-adder-ports031-tap0",
+    "mod16-ports031-tap2",
+    "mod16-ports012-tap0",
+    "mod3",
+    "serial-subtractor-ports031-tap0",
+    "mod16-ports010-tap3",
+    "bcd-decade-ports01-tap4",
+    "bcd-decade",
+    "skill-065",
+    "skill-066"
+  ],
+  "skills": {
+    "serial-subtractor-ports301-tap0": {
+      "file": "skills/serial-subtractor-ports301-tap0.json",
+      "sha256": "031ef8c05e657ff81961ea7e25d1d113f856183a45b5c8df9d78c9dcfbc60c63",
+      "source_sha256": "7b5aafbe0a94f540cf50355858b703d458b73a6d80982dc1b9925810b7451994"
+    },
+    "alu-4bit-ports301-tap0": {
+      "file": "skills/alu-4bit-ports301-tap0.json",
+      "sha256": "07841c0d648020d610ea87f035ca6310a69bc26eead1b86b5a12858e34956dd9",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "detector-8bit-ports01-tap8": {
+      "file": "skills/detector-8bit-ports01-tap8.json",
+      "sha256": "07f788232132c8b82ca58db02bf60f7ce7297248e9020bc2d568a4a0920f048f",
+      "source_sha256": "80e42b547b24a1bedf68e8d7cb15cfcaaf2adf172ffd30138c5a19d3371acda9"
+    },
+    "watchdog": {
+      "file": "skills/watchdog.json",
+      "sha256": "0e34e708951839ef1cc7faf53d897087c754de1141badc8e1d2486a7dfc84d05",
+      "source_sha256": "a8ba3897848dc0ddf8629ed9ca767bcc5a631d4b2bfefd6ea8b0602d9b92cff9"
+    },
+    "mod4-up-down-ports031-tap0": {
+      "file": "skills/mod4-up-down-ports031-tap0.json",
+      "sha256": "132de8fb779e74c8db058777c4df3f3f24f7087e97acadb433678e472fc017b5",
+      "source_sha256": "69a9be3c63234f5e8c35987c905386eece4a907bf84e09b2b71940ac4d41bf5c"
+    },
+    "mod4-up-down-ports001-tap0": {
+      "file": "skills/mod4-up-down-ports001-tap0.json",
+      "sha256": "140021ae4f7009ff0afee37206b80cf359650e26e0e4ab495df1869ce3290697",
+      "source_sha256": "69a9be3c63234f5e8c35987c905386eece4a907bf84e09b2b71940ac4d41bf5c"
+    },
+    "ud8-low-ports012-tap0": {
+      "file": "skills/ud8-low-ports012-tap0.json",
+      "sha256": "1a623c793bca7fd6fabc9a56a3daab2a82204f137e05ebf70f88454b4e7527b0",
+      "source_sha256": "07515b8e4b5c9a4c00140538e63ae92cdb6efa810298a82f3d40df7140c8f292"
+    },
+    "mod64-ports031-tap0": {
+      "file": "skills/mod64-ports031-tap0.json",
+      "sha256": "1b43d1e5c0263bb0641415ab753c0a5479702c02fdfbe54210c27d88c419cc03",
+      "source_sha256": "2b8175df92431c49933895c2e29de9c3ec61ca95a941cbc04a9fcae9101957b6"
+    },
+    "alu12-mid-ports01-tap4": {
+      "file": "skills/alu12-mid-ports01-tap4.json",
+      "sha256": "20db07b83fb22f99622f11d73c7df8a3fc2c0ad6126c551773d15097985fa801",
+      "source_sha256": "e92ae4f3aec8689a616f12ccc89ff03ecae599d3874c5e64cd87aec6a755e6b4"
+    },
+    "alu-4bit-ports031-tap3": {
+      "file": "skills/alu-4bit-ports031-tap3.json",
+      "sha256": "21145bf3eb597decb9817b785d4cbd5d5128b4a93480eda4421f7904bc400276",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "alu-4bit-ports031-tap2": {
+      "file": "skills/alu-4bit-ports031-tap2.json",
+      "sha256": "255c9d4cb3ac446ec2f8a149f9ac844bb2fd18ad5fe943d8b17b437a623be6c3",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "serial-subtractor": {
+      "file": "skills/serial-subtractor.json",
+      "sha256": "263c68d73ed9bd69cff0f44e4127b991505aa89930e496834fd3107ab953df4d",
+      "source_sha256": "7b5aafbe0a94f540cf50355858b703d458b73a6d80982dc1b9925810b7451994"
+    },
+    "mod6": {
+      "file": "skills/mod6.json",
+      "sha256": "277d608778632079e4bab607818e1bd0b14335675879d0d65f219b3fe6f64102",
+      "source_sha256": "202ddf25e03f23a9a6f8a8d07695e141887480e0ebdd62830c67c01aa3de02d5"
+    },
+    "alu12-mid-ports01-tap3": {
+      "file": "skills/alu12-mid-ports01-tap3.json",
+      "sha256": "2bdd0aa7c9e84ce54199678fe7eb3b045fa0c26da829eed9cd5e4ae8e5dd2b41",
+      "source_sha256": "e92ae4f3aec8689a616f12ccc89ff03ecae599d3874c5e64cd87aec6a755e6b4"
+    },
+    "bcd-decade-ports01-tap3": {
+      "file": "skills/bcd-decade-ports01-tap3.json",
+      "sha256": "302145e9bfeb06301474eecc069f828d4321ca845e193457e17c9f07e2b1b625",
+      "source_sha256": "042218ceddb8559deb0f937ade5b19546115f6849be7363b87f6f7e88d8d4f4e"
+    },
+    "alu-4bit-ports001-tap2": {
+      "file": "skills/alu-4bit-ports001-tap2.json",
+      "sha256": "32761833b498b9862ee66766a165d82b692ffc2defd25ca1778b19c1d78479e4",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "mod16-ports012-tap3": {
+      "file": "skills/mod16-ports012-tap3.json",
+      "sha256": "390e5b8f2157ecc9d5c2f6b0d056f9a7a68147406bbb05f93440b854516fd81b",
+      "source_sha256": "1477f2abf65d840295cafebbdb43c7a351a0d41977ecea35e61fc18aa0fbc960"
+    },
+    "alu-4bit-ports001-tap0": {
+      "file": "skills/alu-4bit-ports001-tap0.json",
+      "sha256": "3b46758c52f7b98b83413c9daed8ab9c975c78939a51d630f3b905dbdd31aec4",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "alu-4bit-ports301-tap1": {
+      "file": "skills/alu-4bit-ports301-tap1.json",
+      "sha256": "3fc6d76ff6c8ec70828a478ed4f55570a3fbf8230cf70a0c1fadbdf0ca1c6ff5",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "serial-adder-ports001-tap0": {
+      "file": "skills/serial-adder-ports001-tap0.json",
+      "sha256": "420cb150f9b82c94b8ef3c39e65cddd3835a843c500d1a402424d64b75b6eabd",
+      "source_sha256": "97a0b4db32d2178d9fe26f2e13330e7ffb1b1a835661e06d4bed73a6aef7af6f"
+    },
+    "mod5": {
+      "file": "skills/mod5.json",
+      "sha256": "4283523e41908ad3fbd291451c7329d9577d6182cf0f257a0423179f4d661ae2",
+      "source_sha256": "7fd8da8ebd7e9f7d8f6f95f1d4dc40fdeec3b3d8c68771642d0f5bc1cdc093e8"
+    },
+    "mod4-up-down": {
+      "file": "skills/mod4-up-down.json",
+      "sha256": "461f3c3250bf4ec8f6588e20805a55f965620e0ef322bad97b35d103369133f5",
+      "source_sha256": "69a9be3c63234f5e8c35987c905386eece4a907bf84e09b2b71940ac4d41bf5c"
+    },
+    "running-parity-ports010-tap0": {
+      "file": "skills/running-parity-ports010-tap0.json",
+      "sha256": "4b2b325100f75afe0180df8f427a1a60d0338eb328927a47bafec18337f7e33e",
+      "source_sha256": "b2a136059059bbd22b98849dff1e98ec8b06321ac8e9ceb84077d296542da67c"
+    },
+    "mod64": {
+      "file": "skills/mod64.json",
+      "sha256": "4da6865d64ae61797748fdab62db26d2d4e33ed1dc43a73d1d04847ae4bdeaf7",
+      "source_sha256": "2b8175df92431c49933895c2e29de9c3ec61ca95a941cbc04a9fcae9101957b6"
+    },
+    "mod16-ports031-tap3": {
+      "file": "skills/mod16-ports031-tap3.json",
+      "sha256": "530f8c703904b35c76b350a13546020ea4922a190798bf53f39a1d0f2f9a7e87",
+      "source_sha256": "1477f2abf65d840295cafebbdb43c7a351a0d41977ecea35e61fc18aa0fbc960"
+    },
+    "mod16-ports012-tap2": {
+      "file": "skills/mod16-ports012-tap2.json",
+      "sha256": "6304561ac6a38e42f5657106a8a326d77dda8cb0c5928ffe91ab9024e1719287",
+      "source_sha256": "1477f2abf65d840295cafebbdb43c7a351a0d41977ecea35e61fc18aa0fbc960"
+    },
+    "mod64-ports012-tap0": {
+      "file": "skills/mod64-ports012-tap0.json",
+      "sha256": "692d65ea99f01934b47252c6011e991a49c8f0ea8e4a1e64422e78e62d9394e7",
+      "source_sha256": "2b8175df92431c49933895c2e29de9c3ec61ca95a941cbc04a9fcae9101957b6"
+    },
+    "alu-4bit": {
+      "file": "skills/alu-4bit.json",
+      "sha256": "6d1d82c57e46263bee68ef78b3e7d276490afc13e24d6803b7899e6a09b6c459",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "alu-4bit-ports012-tap1": {
+      "file": "skills/alu-4bit-ports012-tap1.json",
+      "sha256": "712b86bb07e6c2673be50d0adda70510d3a2c52b294281476e2288387b6eb0ab",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "alu12-mid-ports01-tap2": {
+      "file": "skills/alu12-mid-ports01-tap2.json",
+      "sha256": "7462668254d67321df522a429e460302b74d364f0b1d04956c61061df2e24136",
+      "source_sha256": "e92ae4f3aec8689a616f12ccc89ff03ecae599d3874c5e64cd87aec6a755e6b4"
+    },
+    "ud8-low-ports301-tap0": {
+      "file": "skills/ud8-low-ports301-tap0.json",
+      "sha256": "7b9f200da66b2ec949c6770de88b4f58af8811f9529170e2913b205f1147d7c6",
+      "source_sha256": "07515b8e4b5c9a4c00140538e63ae92cdb6efa810298a82f3d40df7140c8f292"
+    },
+    "detector-8bit-ports01-tap5": {
+      "file": "skills/detector-8bit-ports01-tap5.json",
+      "sha256": "7da955a3b335201d044107f19432aa52e5769403103d918c852b1c31f96accd0",
+      "source_sha256": "80e42b547b24a1bedf68e8d7cb15cfcaaf2adf172ffd30138c5a19d3371acda9"
+    },
+    "alu-4bit-ports031-tap0": {
+      "file": "skills/alu-4bit-ports031-tap0.json",
+      "sha256": "7ff2eea81451d1eb98dabf9d7c27bfb33a49532c916aa2cf4fb611ee807350e0",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "serial-adder-ports010-tap0": {
+      "file": "skills/serial-adder-ports010-tap0.json",
+      "sha256": "84bbd2d21dc9c86fba9590295c57e792eb869a0553c3b953515a6e009c6b08b3",
+      "source_sha256": "97a0b4db32d2178d9fe26f2e13330e7ffb1b1a835661e06d4bed73a6aef7af6f"
+    },
+    "running-parity": {
+      "file": "skills/running-parity.json",
+      "sha256": "883925bebd81aa0b1d9e18b0885f4bff24ffbf70dd26df0840acafbd036101b1",
+      "source_sha256": "b2a136059059bbd22b98849dff1e98ec8b06321ac8e9ceb84077d296542da67c"
+    },
+    "detector-1011-ports01-tap3": {
+      "file": "skills/detector-1011-ports01-tap3.json",
+      "sha256": "8db580bdfd2c73d6fcadbd313a5c0fb34ebc75384d6daa76fab69ba58da63f09",
+      "source_sha256": "438d0909042ab5ae159bb10c6131326f684f63f5733fd313db62695ff101b855"
+    },
+    "mod16-ports301-tap2": {
+      "file": "skills/mod16-ports301-tap2.json",
+      "sha256": "8e12aa5e2f7cb191b29034c4f1ea977d707f7fee3c3f6639cb31fca25bc878ec",
+      "source_sha256": "1477f2abf65d840295cafebbdb43c7a351a0d41977ecea35e61fc18aa0fbc960"
+    },
+    "mod16-ports031-tap0": {
+      "file": "skills/mod16-ports031-tap0.json",
+      "sha256": "9550e6e00fb260167e3b96a656d44f531cd84075dcb38db61739eee27a053487",
+      "source_sha256": "1477f2abf65d840295cafebbdb43c7a351a0d41977ecea35e61fc18aa0fbc960"
+    },
+    "bcd-decade-ports01-tap2": {
+      "file": "skills/bcd-decade-ports01-tap2.json",
+      "sha256": "96667664f01808a4aae1ee2bae63239c3ebedd493e856875fd5cdd15aa10f799",
+      "source_sha256": "042218ceddb8559deb0f937ade5b19546115f6849be7363b87f6f7e88d8d4f4e"
+    },
+    "serial-adder": {
+      "file": "skills/serial-adder.json",
+      "sha256": "9681447646e90ed9e01f02be47ee6464a6c8970f0c33af39a7643be5e85baed7",
+      "source_sha256": "97a0b4db32d2178d9fe26f2e13330e7ffb1b1a835661e06d4bed73a6aef7af6f"
+    },
+    "alu-4bit-ports301-tap2": {
+      "file": "skills/alu-4bit-ports301-tap2.json",
+      "sha256": "a04ef42b0d65f2788c36e88883b252d6082fe1e54eff246a69f2336858be29d0",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "detector-8bit-ports01-tap6": {
+      "file": "skills/detector-8bit-ports01-tap6.json",
+      "sha256": "a5b8eb9c1fafa7d335e7eddd564e7924f105f3ab4aeb52125d67de43ac71d20c",
+      "source_sha256": "80e42b547b24a1bedf68e8d7cb15cfcaaf2adf172ffd30138c5a19d3371acda9"
+    },
+    "detector-1011": {
+      "file": "skills/detector-1011.json",
+      "sha256": "a7aefb31dcb499a2afe6e20cf35b23a01240d85b7d52111face7455318b71ceb",
+      "source_sha256": "438d0909042ab5ae159bb10c6131326f684f63f5733fd313db62695ff101b855"
+    },
+    "alu-4bit-ports010-tap0": {
+      "file": "skills/alu-4bit-ports010-tap0.json",
+      "sha256": "ac095f149553dd6f2fa4aa13dbd184ff3f522513ecd070ddca2280d274fa0830",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "mod4-up-down-ports010-tap0": {
+      "file": "skills/mod4-up-down-ports010-tap0.json",
+      "sha256": "ad632f8acff236ca932f4a4376e32755f4c9db2a1ae959e0346afdb13b6ef7d8",
+      "source_sha256": "69a9be3c63234f5e8c35987c905386eece4a907bf84e09b2b71940ac4d41bf5c"
+    },
+    "alu-4bit-ports001-tap3": {
+      "file": "skills/alu-4bit-ports001-tap3.json",
+      "sha256": "aece5a46924c583307cb7cd9e431857ad3c1dad10f0d821fed5a1bce552ba026",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "detector-8bit": {
+      "file": "skills/detector-8bit.json",
+      "sha256": "aff7236a74e2fc9d799b6a551f8fd3e83230cab9e84fe214463d9c8d199c0ba2",
+      "source_sha256": "80e42b547b24a1bedf68e8d7cb15cfcaaf2adf172ffd30138c5a19d3371acda9"
+    },
+    "carry-glue": {
+      "file": "skills/carry-glue.json",
+      "sha256": "b26c45e4c5ab38467504166268769d9ba41edbf4d1b5d92f54fe9ccb019c1f94",
+      "source_sha256": "6ab7356c23dda32b4ff72e98414203d7b7ea3aff65492d0b2dbcd21a768cbd9e"
+    },
+    "alu-4bit-ports012-tap3": {
+      "file": "skills/alu-4bit-ports012-tap3.json",
+      "sha256": "b3fde11855ef3ef4d8314536006c8b2d420db176ad341b0d8bc9256b8e76cab7",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "alu-4bit-ports012-tap2": {
+      "file": "skills/alu-4bit-ports012-tap2.json",
+      "sha256": "b879c683c7e11cb67c0caff8c6fe0194e9d7d6dcb5b9fb58cd02165c8d1d3701",
+      "source_sha256": "a8b9ccf230e84d4d250f7c934c33d115b0be0a0e27d915c385fe43c95da99ddf"
+    },
+    "serial-subtractor-ports010-tap0": {
+      "file": "skills/serial-subtractor-ports010-tap0.json",
+      "sha256": "bf0ce6c1345159c97fd410ee55bc674eeee9c7e2c4f4883d4079824ff6c9b8c9",
+      "source_sha256": "7b5aafbe0a94f540cf50355858b703d458b73a6d80982dc1b9925810b7451994"
+    },
+    "detector-8bit-ports01-tap7": {
+      "file": "skills/detector-8bit-ports01-tap7.json",
+      "sha256": "c37525e58aaa1edbd516e6bcef70366c167f96e9ea3d38922a8f4a9d1b110ddc",
+      "source_sha256": "80e42b547b24a1bedf68e8d7cb15cfcaaf2adf172ffd30138c5a19d3371acda9"
+    },
+    "running-parity-ports031-tap0": {
+      "file": "skills/running-parity-ports031-tap0.json",
+      "sha256": "c3870d4fd5eafd4361f23d4a65c05814c60b75ef48cf66abef0238adf74c218a",
+      "source_sha256": "b2a136059059bbd22b98849dff1e98ec8b06321ac8e9ceb84077d296542da67c"
+    },
+    "alu-low-carry": {
+      "file": "skills/alu-low-carry.json",
+      "sha256": "c60cb28f644beae55ea74d3907a26453c6e410e6d3d366c041cc831c4777aa60",
+      "source_sha256": "2fe230d42d6830f9cc5ee21d3ca35f6e475f5c9dd4dc0738753229fa6bb6c6e0"
+    },
+    "mod16": {
+      "file": "skills/mod16.json",
+      "sha256": "d84f303e0eb3942bafa7eea0a941f0b846dd865fbcbfeb6e4a4c1bcec1fe449e",
+      "source_sha256": "1477f2abf65d840295cafebbdb43c7a351a0d41977ecea35e61fc18aa0fbc960"
+    },
+    "detector-1011-ports01-tap4": {
+      "file": "skills/detector-1011-ports01-tap4.json",
+      "sha256": "da066353c2a6165030a1d7a563f14af0cc971527c52a924dcd0049b8d416ac42",
+      "source_sha256": "438d0909042ab5ae159bb10c6131326f684f63f5733fd313db62695ff101b855"
+    },
+    "serial-adder-ports031-tap0": {
+      "file": "skills/serial-adder-ports031-tap0.json",
+      "sha256": "dc23ffedcfa6797bbf250b548445fdad60dbf852112fa6bba9b97980685dbc4c",
+      "source_sha256": "97a0b4db32d2178d9fe26f2e13330e7ffb1b1a835661e06d4bed73a6aef7af6f"
+    },
+    "mod16-ports031-tap2": {
+      "file": "skills/mod16-ports031-tap2.json",
+      "sha256": "df7f8d179c00160e5987467aef7e95e4a5d3da88320e23d8b464e9e9c6007dcc",
+      "source_sha256": "1477f2abf65d840295cafebbdb43c7a351a0d41977ecea35e61fc18aa0fbc960"
+    },
+    "mod16-ports012-tap0": {
+      "file": "skills/mod16-ports012-tap0.json",
+      "sha256": "e061fae03b29c19e508434c890119efc9cbc2c20c005f15e589f7e88218b469c",
+      "source_sha256": "1477f2abf65d840295cafebbdb43c7a351a0d41977ecea35e61fc18aa0fbc960"
+    },
+    "mod3": {
+      "file": "skills/mod3.json",
+      "sha256": "e9783f6fde3986d433a5ffab0fd41f8907961ebfcf1461869e160ee1bd2363fe",
+      "source_sha256": "0f5451ae372ede1bc8e523239b7214d5de1ff1acc19234727b45642fadad8819"
+    },
+    "serial-subtractor-ports031-tap0": {
+      "file": "skills/serial-subtractor-ports031-tap0.json",
+      "sha256": "ea12aa044c0bf2d23ecad4683bf3d436da0ca7cf70f28134a1edac3ee02a8215",
+      "source_sha256": "7b5aafbe0a94f540cf50355858b703d458b73a6d80982dc1b9925810b7451994"
+    },
+    "mod16-ports010-tap3": {
+      "file": "skills/mod16-ports010-tap3.json",
+      "sha256": "f5f274b242b93bdb8eb072c5c7cb9bd15ef66d9e9b0e3a870d22b6d9ef19d4cc",
+      "source_sha256": "1477f2abf65d840295cafebbdb43c7a351a0d41977ecea35e61fc18aa0fbc960"
+    },
+    "bcd-decade-ports01-tap4": {
+      "file": "skills/bcd-decade-ports01-tap4.json",
+      "sha256": "f6c58e4f369eb477a7093c8d36fb5c21f8e67f57f9179638ab57afc6afb5d600",
+      "source_sha256": "042218ceddb8559deb0f937ade5b19546115f6849be7363b87f6f7e88d8d4f4e"
+    },
+    "bcd-decade": {
+      "file": "skills/bcd-decade.json",
+      "sha256": "feffe9b3f1a7a169c1e6c86bc42605c27259caa693a9ea7bb849b1550c5122b8",
+      "source_sha256": "042218ceddb8559deb0f937ade5b19546115f6849be7363b87f6f7e88d8d4f4e"
+    },
+    "skill-065": {
+      "file": "skills/skill-065.json",
+      "sha256": "025c37afee0b8854208cfc88a6547f6a5ed9d185750da3239e8af08332d7b4ea",
+      "source_sha256": "9574204bdb501f50553ee77441b877411d11db3812399226ec7a40a66037eeed"
+    },
+    "skill-066": {
+      "file": "skills/skill-066.json",
+      "sha256": "6f1fe8741e9740e512ea32c9337b1b94f81656d3891664f816895ce0e39140d0",
+      "source_sha256": "8642e46e5a207f8e67ca4236bf64932141650335eca7bf5b292be57c75c31568"
+    }
+  },
+  "suites": {
+    "serial": {
+      "graph": "serial.graph.json",
+      "graph_sha256": "c444cbac34af44b81be9e8800da977fcf4d73bda5018666272fbe7a55829743c",
+      "panel": "serial.sealed.txt",
+      "panel_sha256": "271e7255a72e0d7d2e062f21f473860d42ffa67e2ceec5f4496866d5bbf57feb",
+      "reachable_states": 7680,
+      "ticks": 36640,
+      "archived_native_trace_sha256": "0b8c642c630bc66eb8607e3c3349b4f9f961a84557ae2b0064d2be8e3965750a",
+      "source_receipt": "0717",
+      "cuts": {
+        "brick1": {
+          "inputs": [
+            4,
+            0,
+            4,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "expected": 1,
+          "cut_output": 2
+        },
+        "brick2": {
+          "inputs": [
+            4,
+            0,
+            4,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "expected": 1,
+          "cut_output": 3
+        },
+        "brick3": {
+          "inputs": [
+            4,
+            0,
+            4,
+            4,
+            0,
+            4,
+            0,
+            6
+          ],
+          "expected": 3,
+          "cut_output": 1
+        },
+        "brick1->brick2.signal": {
+          "inputs": [
+            4,
+            0,
+            4,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "expected": 1,
+          "cut_output": 3
+        },
+        "brick2->brick3.signal": {
+          "inputs": [
+            4,
+            0,
+            4,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "expected": 1,
+          "cut_output": 3
+        }
+      },
+      "native_state_bits": 8
+    },
+    "skill-065": {
+      "graph": "skill-065.graph.json",
+      "graph_sha256": "9574204bdb501f50553ee77441b877411d11db3812399226ec7a40a66037eeed",
+      "panel": "skill-065.sealed.txt",
+      "panel_sha256": "5aa07927b57cb1731da84eea77b91464ee4683aaef3ef828d9ced4e8620975af",
+      "reachable_states": 80,
+      "ticks": 46112,
+      "archived_native_trace_sha256": "995d2df5100e09a1670df0b6cb23d90befb904878c9fb1292812f463e1754705",
+      "source_receipt": "0720",
+      "cuts": {
+        "detector-1011": {
+          "inputs": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "expected": 2,
+          "cut_output": 1
+        },
+        "mod5": {
+          "inputs": [
+            0
+          ],
+          "expected": 1,
+          "cut_output": 0
+        },
+        "link-1-to-2-port0": {
+          "inputs": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "expected": 2,
+          "cut_output": 3
+        }
+      },
+      "native_state_bits": 16
+    },
+    "skill-066": {
+      "graph": "skill-066.graph.json",
+      "graph_sha256": "8642e46e5a207f8e67ca4236bf64932141650335eca7bf5b292be57c75c31568",
+      "panel": "skill-066.sealed.txt",
+      "panel_sha256": "e123a3d383a36c1f34ecb5147189355147652f7c0d36e568e101d0b047b46cac",
+      "reachable_states": 7680,
+      "ticks": 46112,
+      "archived_native_trace_sha256": "c3aea933024d396c32d169c2756a872704ecb6f6dfdd2775cd007b6cabb4d1aa",
+      "source_receipt": "0720",
+      "cuts": {
+        "skill-065": {
+          "inputs": [
+            0
+          ],
+          "expected": 3,
+          "cut_output": 2
+        },
+        "mod16": {
+          "inputs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected": 1,
+          "cut_output": 3
+        },
+        "link-1-to-2-port0": {
+          "inputs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected": 1,
+          "cut_output": 3
+        },
+        "mod6": {
+          "inputs": [
+            0
+          ],
+          "expected": 3,
+          "cut_output": 1
+        },
+        "link-2-to-3-port0": {
+          "inputs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "expected": 1,
+          "cut_output": 3
+        },
+        "inner-A": {
+          "inputs": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "expected": 2,
+          "cut_output": 3
+        },
+        "inner-B": {
+          "inputs": [
+            0
+          ],
+          "expected": 3,
+          "cut_output": 2
+        },
+        "inner-link-A-B": {
+          "inputs": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "expected": 2,
+          "cut_output": 3
+        }
+      },
+      "native_state_bits": 16
+    }
+  }
+}

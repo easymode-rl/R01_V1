@@ -1,0 +1,28 @@
+{
+  "schema": "r01.frozen-port-skill",
+  "version": 1,
+  "name": "serial-subtractor",
+  "table": [
+    0,
+    1,
+    3,
+    0,
+    3,
+    0,
+    2,
+    3
+  ],
+  "reset": 0,
+  "width": 3,
+  "adapter": [
+    0,
+    1,
+    null
+  ],
+  "kind": "deep",
+  "archived_states": 2,
+  "reachable_states": 2,
+  "behavioral_states": 2,
+  "source_sha256": "7b5aafbe0a94f540cf50355858b703d458b73a6d80982dc1b9925810b7451994",
+  "reference_sha256": "a763ddcdd22f21f64f0b5cc67f601768e57d10f58ff1de8738c6a8c372294387"
+}

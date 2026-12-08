@@ -1,0 +1,23 @@
+{
+  "schema": "r01.frozen-port-skill",
+  "version": 1,
+  "name": "carry-glue",
+  "table": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "reset": 0,
+  "width": 2,
+  "adapter": [
+    0,
+    1
+  ],
+  "kind": "stateless",
+  "archived_states": 1,
+  "reachable_states": 1,
+  "behavioral_states": 1,
+  "source_sha256": "6ab7356c23dda32b4ff72e98414203d7b7ea3aff65492d0b2dbcd21a768cbd9e",
+  "reference_sha256": "343c6f21a3dfcdd611a9e10e8c748cb6a955a94cfb1c24f2c52821a54c496ac5"
+}

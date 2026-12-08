@@ -1,0 +1,43 @@
+{
+  "schema": "r01.frozen-port-skill",
+  "version": 1,
+  "name": "mod6",
+  "table": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    4,
+    1,
+    1,
+    4,
+    6,
+    1,
+    1,
+    6,
+    8,
+    1,
+    1,
+    8,
+    10,
+    1,
+    1,
+    10,
+    1,
+    1,
+    1
+  ],
+  "reset": 0,
+  "width": 2,
+  "adapter": [
+    0,
+    1
+  ],
+  "kind": "packed",
+  "archived_states": 6,
+  "reachable_states": 6,
+  "behavioral_states": 6,
+  "source_sha256": "202ddf25e03f23a9a6f8a8d07695e141887480e0ebdd62830c67c01aa3de02d5",
+  "reference_sha256": "d19da784a88ec1a1a4e3385ebac8319df28cae624fbb3c9c1cd89f29d3566e1b"
+}

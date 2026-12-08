@@ -1,0 +1,37 @@
+{
+  "schema": "r01.frozen-port-skill",
+  "version": 1,
+  "name": "mod4-up-down-ports010-tap0",
+  "table": [
+    1,
+    1,
+    6,
+    1,
+    2,
+    1,
+    1,
+    1,
+    4,
+    1,
+    2,
+    1,
+    6,
+    1,
+    4,
+    1
+  ],
+  "reset": 0,
+  "width": 3,
+  "adapter": [
+    0,
+    1,
+    0
+  ],
+  "tap": -1,
+  "kind": "packed",
+  "archived_states": 4,
+  "reachable_states": 4,
+  "behavioral_states": 4,
+  "source_sha256": "69a9be3c63234f5e8c35987c905386eece4a907bf84e09b2b71940ac4d41bf5c",
+  "reference_sha256": "2ea11206ee4bae4e2f7001ff38c3a7b9d2fcb51922b964a94b1709677e4d1d3a"
+}

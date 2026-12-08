@@ -1,4 +1,4 @@
-# R01 v1.7 · Evolved compiler-to-CPU stack
+# R01 v1.8 · Autonomous skill-library growth
 
 R01 builds and reuses small circuits on a regular home PC. Each cell adds its connected inputs, checks a threshold, and outputs a bit. Feeding some of those bits back gives the circuit memory. Once R01 learns a circuit, it can save the weights and use that circuit in another task.
 
@@ -18,6 +18,14 @@ Both replacements passed Z3 equivalence and reproduced the recorded elections. T
 ### Promoted live engine speedups
 
 Across the promoted changes in #0683–#0703, fixed-work Regulator CPU time went from 24.453 s to 2.133 s (**11.5× faster**). The fixed-evaluation slice of six unseen tasks went from 44.719 s to 1.234 s (**36.2× faster**) by the generated-kernel promotion in #0700. These are CPU-time comparisons on the archived workloads. The six-task timing covers a slice of the full panel.
+
+### Promoted live synthesis capabilities
+
+- **#0715** added `--coupled-cascade`. The promoted engine proved four of six frozen unseen tasks and eight of twelve output channels.
+- **#0719** added hierarchical search across a 64-skill bank. The live launcher reproduced the verified two-skill serial, two-skill parallel, and three-skill serial circuits.
+- **#0722** added `--register-skill` to the live hierarchical caller. It publishes an immutable skill after an all-history UNSAT proof and tries a wider beam when the fast candidate fails to close.
+
+The public source launcher exposes the original bank-composition path described below. Demo 12 replays the frozen hierarchical and compounded circuits with Python and Z3.
 
 ### Isolated experiments
 
@@ -69,6 +77,13 @@ The 16-cell statement compiler handles assignments, nested do-while loops, and a
 - **Native testing.** #0711 matched 4,096 sealed infix expressions with up to eight levels of parentheses. #0712 matched a separate 4,096 sealed structured programs with up to four nested loops and 32-word RAM. Each panel includes 2,048 malformed cases. The structured panel covers sum, power, factorial, RAM Fibonacci, and nested-loop combinations.
 - **Formal verification.** Z3 proved the modeled step invariants at arbitrary operator-stack and block-stack depths. The downstream CPU proof models arbitrary data- and control-stack depths with 32-word RAM. Demo 11 matches archived bytecode, results, and trace hashes, reruns the cut proofs, and checks fresh JSON reload.
 
+## Autonomous self-wiring and lifelong skill growth
+
+In #0717, hierarchical search chose an 8-bit Detector, Mod-5, and Mod-6 from a 64-skill bank and wired them in series. In isolated experiment #0720, R01 saved a proved 1011 Detector → Mod-5 graph as Skill #65. It then reused that brick in Skill #66, `Skill #65 → Mod-16 → Mod-6`. The compounded graph has four underlying components and 7,680 reachable register states. Its wider beam closed the proof on the 65-skill bank. The 64-skill control remained inexact under the same search. #0722 later reproduced the automatic registration through the promoted live caller.
+
+- **Native testing.** The three archived graphs each passed 256 standard and 64 stress runs, with zero distractors retained. Demo 12 replays them in Python and matches all 128,864 archived native ticks, including outputs and private states.
+- **Formal verification.** Z3 checks reset and transition invariants and proves both outputs for every input history under the finite-state model. All 16 component and link cuts return SAT. Fresh JSON reload checks all 65 protected skill hashes and both registered transition tables.
+
 ## Run the demos
 
 Use Python 3.12. From the repository folder, install the one demo dependency.
@@ -90,8 +105,9 @@ python -m pip install -r requirements.txt
 | `python -B run_demo.py stacks` | Replays six one- and two-stack skills, checks the archived native traces, and reruns arbitrary-depth proofs and stack-action cuts. |
 | `python -B run_demo.py stack_cpu` | Replays all 4,096 sealed stored-program CPU cases, verifies the modeled step rules, and checks six causal cuts and JSON reload. |
 | `python -B run_demo.py compiler_stack` | Replays both 4,096-case compiler panels through the frozen CPU and math organs. Checks archived traces, modeled proofs, causal cuts, and JSON reload. |
+| `python -B run_demo.py skill_library` | Checks the 64-skill serial chain, registered Skills #65 and #66, archived traces, all-history proofs, and causal cuts. |
 
-Run all eleven with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
+Run all twelve with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
 
 ## Explore the source
 
@@ -118,7 +134,7 @@ Set-Location ..\r01-native
 
 The bank audit saves `circuit.json` in version 3 format. Each component carries a SHA-256 hash and an ordered list of input wires. A saved graph can be proved and replayed with the source launcher using a reload request with `action` set to `"reload"`, the same `machine`, a request-relative `circuit_path`, and input `programs`.
 
-## The 10 Standing Rules of R01
+## The 11 Standing Rules of R01
 
 1. **Recurrent binary decisions.** Decisions credited to R01 come from its circuits. Host code runs, grades, verifies, and measures them.
 2. **Design lessons, not circuits.** Set the task, exams, and feedback. R01 chooses the circuit.
@@ -130,6 +146,10 @@ The bank audit saves `circuit.json` in version 3 format. Each component carries 
 8. **Verifier gate.** State the claim and baseline up front. Check the gain independently in its claimed scope, and park unverified candidates.
 9. **Bottleneck-driven priority.** Work on the largest measured gap in the system. Test competing explanations when the evidence is unclear.
 10. **General Brain vs. Task-Specific Neural Network.** Keep the 22 roles and general control and routing circuitry for analysis, search guidance, and network control. Store task-specific skills, memories, and thoughts separately in the disk library and wake them on demand.
+
+11. **Mission Scope (Core Brain & Recurrent Coding-Agent / IDE Focus Only)**
+
+    R01 is a general-purpose recurrent binary learning engine and coding agent built to live inside a recurrent IDE. Every unprompted research step, automated loop, or benchmark must directly strengthen (a) R01's general learning, pattern-discovery, verification, or self-wiring/composition engine, (b) active CPU efficiency and scalability (Rule 5), or (c) core coding, computing, and IDE capabilities (compilers, interpreters, math/logic primitives, code/rule verification, and reusable skill libraries). Never launch unrelated specialty demos (such as drones, mowers, games, or physical-control toys) unless the user explicitly requests that specific specialty task.
 
 Three protections apply throughout. Keep architecture limits scoped to the test, preserve reproducible evidence, and verify causal attribution with ablation or the relevant native control.
 

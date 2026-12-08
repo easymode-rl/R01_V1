@@ -1,0 +1,29 @@
+{
+  "schema": "r01.frozen-port-skill",
+  "version": 1,
+  "name": "running-parity-ports031-tap0",
+  "table": [
+    3,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+  ],
+  "reset": 0,
+  "width": 3,
+  "adapter": [
+    0,
+    3,
+    1
+  ],
+  "tap": -1,
+  "kind": "deep",
+  "archived_states": 2,
+  "reachable_states": 2,
+  "behavioral_states": 2,
+  "source_sha256": "b2a136059059bbd22b98849dff1e98ec8b06321ac8e9ceb84077d296542da67c",
+  "reference_sha256": "73a451371ed06d1609f4e32f7632a2e50c6abcff7bf975455432d3676cfbc663"
+}

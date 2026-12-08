@@ -15,6 +15,7 @@ DEMOS = {
     "stacks": "External binary stack and two-stack memory",
     "stack_cpu": "Evolved stored-program stack CPU",
     "compiler_stack": "Four-layer evolved compiler-to-CPU stack",
+    "skill_library": "Autonomous self-wiring and lifelong skill growth",
 }
 
 
