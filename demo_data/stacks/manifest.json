@@ -1,0 +1,237 @@
+{
+  "format": "r01.stack-demo.v1",
+  "tasks": {
+    "dyck-1": {
+      "dual": false,
+      "task": 0,
+      "receipt": "0704",
+      "circuit": "dyck-1.json",
+      "circuit_sha256": "3531294c2069f613ebf704a4d59e2de33288c6372834408860ea032b8e226f84",
+      "panel": "dyck-1.cases.txt",
+      "panel_sha256": "830f54cef5d1ccf1960f3e6af32753f59465352cc4e3e0393cc77da057a0edd0",
+      "total_cases": 4480,
+      "min_unseen": 10,
+      "unseen_cases": 4400,
+      "alphabet": "( )",
+      "variants": {
+        "intact": {
+          "exact": 4400,
+          "trace_sha256": "d0dddb8d574d57ef04037b25ff4c106beffa363b06de2594b98665cd62c81da7",
+          "miter_sha256": "cfed10a93acd5c5eeca6a45e34635157b646081efc4c2e4ba7564943e375ee3b",
+          "status": "unsat",
+          "encoding": 0,
+          "marker": 0
+        },
+        "stack-cut": {
+          "exact": 1008,
+          "trace_sha256": "77d0ae51927f8b95596e33ffb54f68f2176feaeb17f508d578c348c446665320",
+          "miter_sha256": "f44fd83684c70fbd8ca212894bc90969c8cba061b1b462afc7c6902b01c65fa4",
+          "status": "sat",
+          "encoding": 0,
+          "marker": null
+        }
+      }
+    },
+    "dyck-2": {
+      "dual": false,
+      "task": 1,
+      "receipt": "0704",
+      "circuit": "dyck-2.json",
+      "circuit_sha256": "e0a0732f8ca662da3b04eea686dd643d016c3c404b20c043416d9b1c90dbf71c",
+      "panel": "dyck-2.cases.txt",
+      "panel_sha256": "be3d8b220c777273f9505d9669520a29691981f3b2b141110ce2eb08eb5dff3d",
+      "total_cases": 4480,
+      "min_unseen": 10,
+      "unseen_cases": 4400,
+      "alphabet": "([)]",
+      "variants": {
+        "intact": {
+          "exact": 4400,
+          "trace_sha256": "43f8146519055c6080fe0f2acfae4587b1df63f4d2630a0b1873356c55b552fe",
+          "miter_sha256": "f3e9afe8e3e5b18beac21dc8a6b33df188f7f84dab474dc959528782ab9df698",
+          "status": "unsat",
+          "encoding": 0,
+          "marker": null
+        },
+        "stack-cut": {
+          "exact": 3392,
+          "trace_sha256": "936841fbf0721c6fe68ac07184a7103e6806b3b6d6194f8bbec85f1521043a20",
+          "miter_sha256": "24ba3b58333614f027ea0d2d402c8a1e0d3287aca3bacf0d1cca4201205cbe52",
+          "status": "sat",
+          "encoding": 0,
+          "marker": null
+        }
+      }
+    },
+    "reversal": {
+      "dual": false,
+      "task": 2,
+      "receipt": "0704",
+      "circuit": "reversal.json",
+      "circuit_sha256": "b67713ee42a014c8a0337ee2810fb62b7ae82fe3dcf53a38a3c5573d22376a2c",
+      "panel": "reversal.cases.txt",
+      "panel_sha256": "ba6565583a8d74dda16c04a27f8f7e2df4f751baa708411781b4f367276fbe16",
+      "total_cases": 4480,
+      "min_unseen": 10,
+      "unseen_cases": 4400,
+      "alphabet": "01",
+      "variants": {
+        "intact": {
+          "exact": 4400,
+          "trace_sha256": "7bd9d5cf3f0986b31892e19a51f3d90ff67dd2357749e425928277ba2d35f814",
+          "miter_sha256": "eb0a6a9701cdcd849edc61ade5711eb16a7a964972482d5e023894c2ecd2c748",
+          "status": "unsat",
+          "encoding": 1,
+          "marker": null
+        },
+        "stack-cut": {
+          "exact": 0,
+          "trace_sha256": "dcd9f73e0f1f7ece01192250c43341c6d037493734ee459c47874b58e54b9ebe",
+          "miter_sha256": "627caa0b7f66fb193b6996205beecc970be7f0e98bc566aea32942a834b08384",
+          "status": "sat",
+          "encoding": 0,
+          "marker": null
+        }
+      }
+    },
+    "fifo-copy": {
+      "dual": true,
+      "task": 0,
+      "receipt": "0706",
+      "circuit": "fifo-copy.json",
+      "circuit_sha256": "410cd7ca14392aab80e09b072eb2ae8d2d5e9658df4523950437553ee957f2a2",
+      "panel": "fifo-copy.cases.txt",
+      "panel_sha256": "b5cca705f333c7bf589a6fbbde88d6daf8190cde91f545209449ce15e8e42200",
+      "total_cases": 4400,
+      "min_unseen": 10,
+      "unseen_cases": 4400,
+      "alphabet": "01",
+      "variants": {
+        "intact": {
+          "exact": 4400,
+          "trace_sha256": "17910351b5f5cd41822ce7d4502e1b3c462fd982ce0c0b5dd218344de8f3e285",
+          "miter_sha256": "beaa1c6286ec14468d3700f9f5887e48124ea6e68df4cbac63dcdd538b7da3f2",
+          "status": "unsat",
+          "encoding": [
+            0,
+            0
+          ],
+          "marker": null
+        },
+        "cut-A": {
+          "exact": 0,
+          "trace_sha256": "23b017a69b9a169fbd1acd9a23991f3945814d08f7b7df4b71a192706aab398c",
+          "miter_sha256": "e0958348bd02fec2a392b865c29f60be5b7dcb50439d25919f29966fd50145e4",
+          "status": "sat",
+          "encoding": [
+            0,
+            0
+          ],
+          "marker": null
+        },
+        "cut-B": {
+          "exact": 0,
+          "trace_sha256": "9013ec59f8352c9ae4cdef64d2ee6ee0bd8cb3f348a5ed8feb6eaef60afc54e2",
+          "miter_sha256": "32a6841c644af403cde290bca5eb95e7ef5cdd3d330dc99586df5ef79d1d5988",
+          "status": "sat",
+          "encoding": [
+            0,
+            0
+          ],
+          "marker": null
+        }
+      }
+    },
+    "duplicate": {
+      "dual": true,
+      "task": 1,
+      "receipt": "0706",
+      "circuit": "duplicate.json",
+      "circuit_sha256": "c186fc85d4ca555677f4b0e6ab14dd1d774e92fe830eaed6394d9cd2d0d7e69f",
+      "panel": "duplicate.cases.txt",
+      "panel_sha256": "19414dff4691e1df23f050f98e94fc52f1ba015d9c8a050935322cf94ec82495",
+      "total_cases": 4420,
+      "min_unseen": 13,
+      "unseen_cases": 4420,
+      "alphabet": "01 #",
+      "variants": {
+        "intact": {
+          "exact": 4420,
+          "trace_sha256": "28b032c9ef3e0d9556d03526be87ddef40c266ebc2973357cee02c06ace3f2dc",
+          "miter_sha256": "10c4a5d72b2315e12294d97c38717f665a4a493c3232328197b196d4c0f79a17",
+          "status": "unsat",
+          "encoding": [
+            0,
+            0
+          ],
+          "marker": null
+        },
+        "cut-A": {
+          "exact": 1233,
+          "trace_sha256": "8fc3acde0e3660d7d7d8166376eb8e0e83ffdd9f9bdf24cb4d5c1a7522fbc3c1",
+          "miter_sha256": "c5bbad931a83f9856a0b8a0b56775ad85c2ecbdd1e64190e79d8ad77808fa1cc",
+          "status": "sat",
+          "encoding": [
+            0,
+            0
+          ],
+          "marker": null
+        },
+        "cut-B": {
+          "exact": 3258,
+          "trace_sha256": "e7dc3f454822ed8ecefafed9d0eedc262f32c66193419a452ea9aee90f8577df",
+          "miter_sha256": "1aad6b3dac3b8a6e74ff6a3a1ba542ee6f8e89b3ee20aae0925bdd865c2ff257",
+          "status": "sat",
+          "encoding": [
+            0,
+            0
+          ],
+          "marker": null
+        }
+      }
+    },
+    "three-way-count": {
+      "dual": true,
+      "task": 2,
+      "receipt": "0706",
+      "circuit": "three-way-count.json",
+      "circuit_sha256": "8c5e7dc27bf97c43601d5186419c83ca4594226de32325d46379c9aca8cb04eb",
+      "panel": "three-way-count.cases.txt",
+      "panel_sha256": "eca91a66d7b3c05a4769057f993de6104f08abe9b1267eb760dc0c5297e939b4",
+      "total_cases": 4420,
+      "min_unseen": 13,
+      "unseen_cases": 4420,
+      "alphabet": "abc",
+      "variants": {
+        "intact": {
+          "exact": 4420,
+          "trace_sha256": "fb6dca4b881dc58c002ef6e4bae5d27c55ea49f5fb661f0af564eaf8a37aa997",
+          "miter_sha256": "7400e9fcf517f365ce5ba93f154ccb4168e4c72aec5b85cfbce498abb376f38b",
+          "status": "unsat",
+          "encoding": null,
+          "marker": null
+        },
+        "cut-A": {
+          "exact": 4403,
+          "trace_sha256": "1c5be06ed9dd3ef764a82f60dc9907d5563f70d02be64e413135905b27e47b76",
+          "miter_sha256": "9840fa9bb5afffb6ed7537551e181ed0eda5f1267ceb6da3e4a4dab04c7dd1c4",
+          "status": "sat",
+          "encoding": null,
+          "marker": null
+        },
+        "cut-B": {
+          "exact": 4403,
+          "trace_sha256": "577f60a3dc4a419152abc7e125c49d74546e4754b6f903f11fc5fc0d33d03ebd",
+          "miter_sha256": "2555e5a95e000a905fa5ab928db02bf29c88eff7c20beac4ba84a1e4e5be6f68",
+          "status": "sat",
+          "encoding": null,
+          "marker": null
+        }
+      }
+    }
+  },
+  "single": "7b5b4f94dbda56ab358530f6047961b0750cb74778d4b8034016a43b30672258",
+  "single-marker": "70b3880807105a9b05b929e210aedb880051efde04ab98e23353b5621e1af60d",
+  "dual": "6b51806baf7b82e358cacd0233119a8e61288db395cdfc976330b085ba47a978",
+  "dual-marker": "46e70fdb97a713b7df31ff8f5f1e35e88839680595623b34790e585f77c6661e"
+}

@@ -1,4 +1,4 @@
-# R01 v1.4 · 16-program switchboard
+# R01 v1.5 · External stack memory
 
 R01 builds and reuses small circuits on a regular home PC. Each cell adds its connected inputs, checks a threshold, and outputs a bit. Feeding some of those bits back gives the circuit memory. Once R01 learns a circuit, it can save the weights and use that circuit in another task.
 
@@ -14,6 +14,15 @@ R01 can also choose saved components and wire their ports. It learned to send a 
 | #21, closure scan cursor | 74 to 50 cells and 6 to 2 ticks per advance | 51.5% fewer cycles per advance through the caller and 20.7% less CPU on fixed-work Regulator search |
 
 Both replacements passed Z3 equivalence and reproduced the recorded elections. These numbers come from the matched live native runs. The Python demos verify saved circuits and trace results.
+
+### Promoted live engine speedups
+
+Across the promoted changes in #0683–#0703, fixed-work Regulator CPU time went from 24.453 s to 2.133 s (**11.5× faster**). The fixed-evaluation slice of six unseen tasks went from 44.719 s to 1.234 s (**36.2× faster**) by the generated-kernel promotion in #0700. These are CPU-time comparisons on the archived workloads. The six-task timing covers a slice of the full panel.
+
+### Isolated experiments
+
+- **#0680** evolved new four-bit adder and subtractor slices and reused the borrow signal for comparisons. The 16-program switchboard used **52.92% fewer native cycles** than its matched bit-serial control.
+- **#0704 and #0706** trained small circuits to drive external binary stacks. These controllers are available as saved skills in Demo 9.
 
 ## What runs each tick?
 
@@ -37,12 +46,19 @@ The Conductors in #0672–#0674 learned four-tick algebra, branches driven by li
 
 Demo 8 independently replays the frozen graphs in Python and compares complete trace hashes against that native run. It reruns the component proofs, proves stable routing through blank clocks, and checks the Router and sample Conductor cuts. The cycle figures above are archived native measurements.
 
+## External stack memory
+
+One stack handles balanced parentheses, two kinds of nested brackets, and bit-stream reversal. Two stacks handle FIFO copy, exact duplicate recognition (`w#w`), and three-way counting (`aⁿbⁿcⁿ`). The circuits choose when to push and pop. The external stacks store the bits.
+
+- **Native testing.** The frozen circuits matched all **26,440 held-out sequences** at lengths up to 64. The one-stack tasks and FIFO used lengths 10–64. Duplicate recognition and three-way counting trained through length 12, then tested at lengths 13–64.
+- **Formal verification.** Z3 proved the modeled step and invariant rules for arbitrary stack depth. Demo 9 reruns those proofs, matches the full traces from the native tests, and reruns each stack-action cut after reloading the JSON.
+
 ## Run the demos
 
-Use Python 3.10 or newer. From the repository folder, install Z3 once.
+Use Python 3.12. From the repository folder, install the one demo dependency.
 
 ```powershell
-python -m pip install z3-solver
+python -m pip install -r requirements.txt
 ```
 
 | Command | What it shows |
@@ -55,8 +71,9 @@ python -m pip install z3-solver
 | `python -B run_demo.py math_suite` | Checks every byte division and 16-bit square root, sealed circle boundaries, and a simulated PID controller that locks in 256/256 episodes versus 0/256 for P-only control. |
 | `python -B run_demo.py vulcan` | Checks all 256 combinations of eight form flags, catches 1,000 simulated extraction errors, and proves the approval rule. |
 | `python -B run_demo.py program_switchboard` | Checks all 16 saved Conductors, 879,132 valid queries, stable Router hold, causal cuts, and fresh JSON reload. |
+| `python -B run_demo.py stacks` | Replays six one- and two-stack skills, checks the archived native traces, and reruns arbitrary-depth proofs and stack-action cuts. |
 
-Run all eight with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
+Run all nine with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
 
 ## Explore the source
 

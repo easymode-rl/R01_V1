@@ -12,6 +12,7 @@ DEMOS = {
     "math_suite": "Arithmetic, geometry, and signed PID",
     "vulcan": "Real-estate form consistency checks",
     "program_switchboard": "Sixteen-program on-demand switchboard",
+    "stacks": "External binary stack and two-stack memory",
 }
 
 
@@ -22,7 +23,7 @@ def main():
     try:
         import z3
     except ImportError:
-        parser.exit(1, "Install the verifier with python -m pip install z3-solver\n")
+        parser.exit(1, "Install the verifier with python -m pip install -r requirements.txt\n")
     if not hasattr(z3, "Solver"):
         parser.exit(1, "This demo needs the z3-solver package from PyPI.\n")
     for name in (DEMOS if args.demo == "all" else [args.demo]):

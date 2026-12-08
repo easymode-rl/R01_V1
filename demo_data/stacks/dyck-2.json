@@ -1,0 +1,223 @@
+{
+  "schema": "r01.external-binary-stack-conductor",
+  "version": 1,
+  "task": "dyck-2",
+  "arm": 1,
+  "reset_memory": 0,
+  "opcode": {
+    "0": "HOLD",
+    "1": "POP",
+    "2": "PUSH_0",
+    "3": "PUSH_1"
+  },
+  "cells": [
+    {
+      "name": "feature_a",
+      "threshold": 5,
+      "wires": [
+        [
+          "symbol_type_or_bit",
+          -7
+        ],
+        [
+          "closing_bracket",
+          2
+        ],
+        [
+          "eos",
+          6
+        ],
+        [
+          "stack_top",
+          5
+        ],
+        [
+          "previous_memory",
+          3
+        ]
+      ]
+    },
+    {
+      "name": "feature_b",
+      "threshold": -1,
+      "wires": [
+        [
+          "closing_bracket",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "memory",
+      "threshold": 2,
+      "wires": [
+        [
+          "symbol_type_or_bit",
+          1
+        ],
+        [
+          "closing_bracket",
+          2
+        ],
+        [
+          "eos",
+          -1
+        ],
+        [
+          "stack_empty",
+          1
+        ],
+        [
+          "stack_top",
+          -1
+        ],
+        [
+          "previous_memory",
+          7
+        ],
+        [
+          "feature_a",
+          4
+        ],
+        [
+          "feature_b",
+          -2
+        ]
+      ]
+    },
+    {
+      "name": "op0",
+      "threshold": -1,
+      "wires": [
+        [
+          "symbol_type_or_bit",
+          2
+        ],
+        [
+          "closing_bracket",
+          6
+        ],
+        [
+          "previous_memory",
+          5
+        ],
+        [
+          "feature_a",
+          -5
+        ],
+        [
+          "feature_b",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "op1",
+      "threshold": -1,
+      "wires": [
+        [
+          "closing_bracket",
+          -1
+        ],
+        [
+          "eos",
+          -3
+        ],
+        [
+          "stack_empty",
+          2
+        ],
+        [
+          "stack_top",
+          -1
+        ],
+        [
+          "previous_memory",
+          1
+        ],
+        [
+          "feature_a",
+          4
+        ],
+        [
+          "feature_b",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "value",
+      "threshold": 1,
+      "wires": [
+        [
+          "symbol_type_or_bit",
+          -2
+        ],
+        [
+          "eos",
+          2
+        ],
+        [
+          "stack_empty",
+          6
+        ],
+        [
+          "stack_top",
+          2
+        ],
+        [
+          "previous_memory",
+          -1
+        ],
+        [
+          "feature_b",
+          -6
+        ]
+      ]
+    },
+    {
+      "name": "emit",
+      "threshold": 0,
+      "wires": [
+        [
+          "closing_bracket",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "done",
+      "threshold": -1,
+      "wires": [
+        [
+          "closing_bracket",
+          -7
+        ],
+        [
+          "eos",
+          6
+        ],
+        [
+          "stack_empty",
+          -2
+        ],
+        [
+          "stack_top",
+          -3
+        ],
+        [
+          "previous_memory",
+          -2
+        ],
+        [
+          "feature_a",
+          7
+        ],
+        [
+          "feature_b",
+          -7
+        ]
+      ]
+    }
+  ]
+}
