@@ -1,4 +1,4 @@
-# R01 v1.6 · Stored-program stack CPU
+# R01 v1.7 · Evolved compiler-to-CPU stack
 
 R01 builds and reuses small circuits on a regular home PC. Each cell adds its connected inputs, checks a threshold, and outputs a bit. Feeding some of those bits back gives the circuit memory. Once R01 learns a circuit, it can save the weights and use that circuit in another task.
 
@@ -24,6 +24,7 @@ Across the promoted changes in #0683–#0703, fixed-work Regulator CPU time went
 - **#0680** evolved new four-bit adder and subtractor slices and reused the borrow signal for comparisons. The 16-program switchboard used **52.92% fewer native cycles** than its matched bit-serial control.
 - **#0704 and #0706** trained small circuits to drive external binary stacks. These controllers are available as saved skills in Demo 9.
 - **#0707–#0710** progressed from postfix arithmetic to an interpreter with a data stack, a control stack, a program counter, and indexed RAM. Demo 10 replays the frozen #0710 controller and arithmetic organs.
+- **#0711–#0712** evolved an infix compiler and a structured statement and loop compiler. Demo 11 runs both compilers with the unchanged #0710 CPU and frozen arithmetic.
 
 ## What runs each tick?
 
@@ -61,6 +62,13 @@ The #0710 experiment evolved a 16-cell, 51-wire controller from short-program ou
 - **Native testing.** The archived CPU matched all 4,096 sealed programs, including 2,048 malformed programs. Valid cases included recursion up to 19 call frames, RAM Fibonacci through 32 iterations, pointer-indexed arrays of up to 16 elements, and programs combining subroutines, RAM, loops, and arithmetic.
 - **Formal verification.** Z3 proved the step invariant for arbitrary modeled data- and control-stack depths with 32 words of RAM. The native tests use a finite execution watchdog. Demo 10 replays the complete sealed panel and matches its archived trace hashes, reruns the step and arithmetic proofs, checks six independent cuts, and repeats the replay after a fresh JSON load.
 
+## Four-layer compiler-to-CPU stack
+
+The 16-cell statement compiler handles assignments, nested do-while loops, and a final return. It delegates arithmetic to the frozen 14-cell infix compiler. The resulting bytecode runs on the frozen 16-cell CPU, which uses the saved arithmetic organs.
+
+- **Native testing.** #0711 matched 4,096 sealed infix expressions with up to eight levels of parentheses. #0712 matched a separate 4,096 sealed structured programs with up to four nested loops and 32-word RAM. Each panel includes 2,048 malformed cases. The structured panel covers sum, power, factorial, RAM Fibonacci, and nested-loop combinations.
+- **Formal verification.** Z3 proved the modeled step invariants at arbitrary operator-stack and block-stack depths. The downstream CPU proof models arbitrary data- and control-stack depths with 32-word RAM. Demo 11 matches archived bytecode, results, and trace hashes, reruns the cut proofs, and checks fresh JSON reload.
+
 ## Run the demos
 
 Use Python 3.12. From the repository folder, install the one demo dependency.
@@ -81,8 +89,9 @@ python -m pip install -r requirements.txt
 | `python -B run_demo.py program_switchboard` | Checks all 16 saved Conductors, 879,132 valid queries, stable Router hold, causal cuts, and fresh JSON reload. |
 | `python -B run_demo.py stacks` | Replays six one- and two-stack skills, checks the archived native traces, and reruns arbitrary-depth proofs and stack-action cuts. |
 | `python -B run_demo.py stack_cpu` | Replays all 4,096 sealed stored-program CPU cases, verifies the modeled step rules, and checks six causal cuts and JSON reload. |
+| `python -B run_demo.py compiler_stack` | Replays both 4,096-case compiler panels through the frozen CPU and math organs. Checks archived traces, modeled proofs, causal cuts, and JSON reload. |
 
-Run all ten with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
+Run all eleven with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
 
 ## Explore the source
 

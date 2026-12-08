@@ -1,0 +1,176 @@
+{
+  "schema": "r01.statement-compiler",
+  "version": 1,
+  "mode": 1,
+  "actions": [
+    "HALT_ERR",
+    "ASSIGN",
+    "OPEN_LOOP",
+    "CLOSE_LOOP",
+    "RETURN_EXPR",
+    "FINISH"
+  ],
+  "returned_initial": 0,
+  "cells": [
+    {
+      "name": "feature0",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "feature1",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "feature2",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "feature3",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "feature4",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "feature5",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "feature6",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "feature7",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "feature8",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "assign",
+      "threshold": 0,
+      "wires": [
+        [
+          "eq_ahead",
+          1
+        ],
+        [
+          "previous_return",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "open",
+      "threshold": 0,
+      "wires": [
+        [
+          "left_brace_ahead",
+          1
+        ],
+        [
+          "previous_return",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "close_loop",
+      "threshold": 4,
+      "wires": [
+        [
+          "while_ahead",
+          1
+        ],
+        [
+          "footer_lparen",
+          1
+        ],
+        [
+          "footer_var",
+          1
+        ],
+        [
+          "footer_rparen",
+          1
+        ],
+        [
+          "footer_semi",
+          1
+        ],
+        [
+          "block_empty",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "return_expr",
+      "threshold": 1,
+      "wires": [
+        [
+          "return",
+          1
+        ],
+        [
+          "block_empty",
+          1
+        ],
+        [
+          "previous_return",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "finish",
+      "threshold": 1,
+      "wires": [
+        [
+          "eof",
+          1
+        ],
+        [
+          "previous_return",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "return_memory",
+      "threshold": 0,
+      "wires": [
+        [
+          "return_expr",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "suppress",
+      "threshold": 0,
+      "wires": []
+    }
+  ],
+  "frozen": {
+    "expr.json": "4dc22a4d683ceeaec96c8d42a185e7cc19c23d56aa65a415c713aa84fe71def5",
+    "cpu.json": "0d746525922e474dc6467a3726ab72b4522b929523d31623708cc1b2ec759941",
+    "frozen/isolated-organs/slice-organs.json": "82feb3fa06fe6710d0daf62609eaab3699fd6c1faa183e4a13ba950e2fb51393",
+    "frozen/isolated-organs/byte-multiplier.json": "f2f2ab9bc0c659504634e1b1fa40d7a461c52fdbbc2613c0b4221bc0eda77b5c",
+    "compiler711.c": "fa22a00c27b7e68d5a86a621a4f18050ea72b235d983cbc01ec786f4deb85206",
+    "frozen/cpu710.c": "8e83cdc4939f707e76f9817056108e0bf6a1742ecd7ef5991a0e35e26024e934",
+    "frozen/isolated-organs/learned-slices.h": "188017c950fce03a96fb71000aa3d3b0df6be4431e5a75714214794f0638e866",
+    "frozen/isolated-organs/multiplier.h": "ce1ba8b8d5efd7304983f09b1bc79b87c1d400b2f8b197b9c8ed2129d5b7c064"
+  }
+}

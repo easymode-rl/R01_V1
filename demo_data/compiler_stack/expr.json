@@ -1,0 +1,257 @@
+{
+  "schema": "r01.infix-compiler",
+  "version": 1,
+  "mode": 1,
+  "reset_memory": 0,
+  "actions": [
+    "HALT_ERR",
+    "EMIT_NUM",
+    "PUSH_OP",
+    "POP_EMIT_OP",
+    "POP_DISCARD_LPAREN",
+    "EMIT_EOS_DONE"
+  ],
+  "cells": [
+    {
+      "name": "feature0",
+      "threshold": 0,
+      "wires": [
+        [
+          "left_paren",
+          1
+        ],
+        [
+          "previous_memory",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "feature1",
+      "threshold": 2,
+      "wires": [
+        [
+          "low_operator",
+          1
+        ],
+        [
+          "multiply",
+          1
+        ],
+        [
+          "op_empty",
+          1
+        ],
+        [
+          "op_top_is_lparen",
+          1
+        ],
+        [
+          "previous_memory",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "feature2",
+      "threshold": 2,
+      "wires": [
+        [
+          "multiply",
+          1
+        ],
+        [
+          "op_empty",
+          1
+        ],
+        [
+          "op_top_is_lparen",
+          1
+        ],
+        [
+          "op_top_is_add_sub",
+          1
+        ],
+        [
+          "previous_memory",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "feature3",
+      "threshold": 2,
+      "wires": [
+        [
+          "low_operator",
+          1
+        ],
+        [
+          "right_paren",
+          1
+        ],
+        [
+          "eos",
+          1
+        ],
+        [
+          "op_top_is_add_sub",
+          1
+        ],
+        [
+          "op_top_is_mul",
+          1
+        ],
+        [
+          "previous_memory",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "feature4",
+      "threshold": 2,
+      "wires": [
+        [
+          "low_operator",
+          1
+        ],
+        [
+          "multiply",
+          1
+        ],
+        [
+          "right_paren",
+          1
+        ],
+        [
+          "eos",
+          1
+        ],
+        [
+          "op_top_is_mul",
+          1
+        ],
+        [
+          "previous_memory",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "feature5",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "feature6",
+      "threshold": 0,
+      "wires": []
+    },
+    {
+      "name": "emit_num",
+      "threshold": 0,
+      "wires": [
+        [
+          "num",
+          1
+        ],
+        [
+          "previous_memory",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "push_op",
+      "threshold": 0,
+      "wires": [
+        [
+          "feature0",
+          1
+        ],
+        [
+          "feature1",
+          1
+        ],
+        [
+          "feature2",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "pop_emit_op",
+      "threshold": 0,
+      "wires": [
+        [
+          "feature3",
+          1
+        ],
+        [
+          "feature4",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "pop_discard_lparen",
+      "threshold": 2,
+      "wires": [
+        [
+          "right_paren",
+          1
+        ],
+        [
+          "op_top_is_lparen",
+          1
+        ],
+        [
+          "previous_memory",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "emit_eos_done",
+      "threshold": 2,
+      "wires": [
+        [
+          "eos",
+          1
+        ],
+        [
+          "op_empty",
+          1
+        ],
+        [
+          "previous_memory",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "memory",
+      "threshold": -1,
+      "wires": [
+        [
+          "push_op",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "suppress",
+      "threshold": 0,
+      "wires": []
+    }
+  ],
+  "provenance": {
+    "cpu.json": "0d746525922e474dc6467a3726ab72b4522b929523d31623708cc1b2ec759941",
+    "slice-organs.json": "82feb3fa06fe6710d0daf62609eaab3699fd6c1faa183e4a13ba950e2fb51393",
+    "byte-multiplier.json": "f2f2ab9bc0c659504634e1b1fa40d7a461c52fdbbc2613c0b4221bc0eda77b5c",
+    "cpu710.c": "8e83cdc4939f707e76f9817056108e0bf6a1742ecd7ef5991a0e35e26024e934",
+    "isolated-organs/learned-slices.h": "188017c950fce03a96fb71000aa3d3b0df6be4431e5a75714214794f0638e866",
+    "isolated-organs/multiplier.h": "ce1ba8b8d5efd7304983f09b1bc79b87c1d400b2f8b197b9c8ed2129d5b7c064"
+  }
+}
