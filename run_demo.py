@@ -13,6 +13,7 @@ DEMOS = {
     "vulcan": "Real-estate form consistency checks",
     "program_switchboard": "Sixteen-program on-demand switchboard",
     "stacks": "External binary stack and two-stack memory",
+    "stack_cpu": "Evolved stored-program stack CPU",
 }
 
 

@@ -1,0 +1,17 @@
+; benchmark generated from python API
+(set-info :status unknown)
+(declare-fun address () (_ BitVec 16))
+(declare-fun initial_ram () (Array (_ BitVec 16) (_ BitVec 16)))
+(declare-fun initial_feedback () Bool)
+(declare-fun initial_pc () Int)
+(declare-fun initial_control_depth () Int)
+(declare-fun initial_data_depth () Int)
+(assert
+ (let (($x144 (or (< initial_data_depth 0) (< initial_control_depth 0) (< initial_pc 0) initial_feedback (and (distinct (select initial_ram address) (_ bv0 16)) true))))
+(let ((?x1279 ((as const (Array (_ BitVec 16) (_ BitVec 16))) (_ bv0 16))))
+(let (($x903 (= initial_ram ?x1279)))
+(let (($x763 (= initial_pc 0)))
+(let (($x1078 (= initial_control_depth 0)))
+(let (($x713 (= initial_data_depth 0)))
+(and $x713 $x1078 $x763 (= initial_feedback false) $x903 $x144))))))))
+(check-sat)

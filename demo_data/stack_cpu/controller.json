@@ -1,0 +1,348 @@
+{
+  "schema": "r01.stored-program-ram-cpu",
+  "version": 1,
+  "mode": 2,
+  "reset_memory": 0,
+  "opcode": [
+    "NUM",
+    "DUP",
+    "LOOP_BEGIN",
+    "LOOP_END_NZ",
+    "SWAP",
+    "ADD",
+    "SUB",
+    "MUL",
+    "CALL",
+    "RET",
+    "LOAD",
+    "STORE",
+    "JZ",
+    "reserved",
+    "reserved",
+    "EOS"
+  ],
+  "extra_action": {
+    "19": "pop data and jump to control top",
+    "28": "jump to JZ immediate",
+    "31": "no dispatch when done"
+  },
+  "cells": [
+    {
+      "name": "feature0",
+      "threshold": 2,
+      "wires": [
+        [
+          "op0",
+          1
+        ],
+        [
+          "op1",
+          -1
+        ],
+        [
+          "op3",
+          1
+        ],
+        [
+          "ctrl_empty",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "feature1",
+      "threshold": 1,
+      "wires": [
+        [
+          "op1",
+          1
+        ],
+        [
+          "op3",
+          1
+        ],
+        [
+          "ram_addr_valid",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "feature2",
+      "threshold": 1,
+      "wires": [
+        [
+          "op0",
+          1
+        ],
+        [
+          "op3",
+          -1
+        ],
+        [
+          "data_empty",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "feature3",
+      "threshold": 0,
+      "wires": [
+        [
+          "op2",
+          1
+        ],
+        [
+          "op3",
+          -1
+        ],
+        [
+          "data_has_two_plus",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "feature4",
+      "threshold": 2,
+      "wires": [
+        [
+          "op2",
+          1
+        ],
+        [
+          "op3",
+          1
+        ],
+        [
+          "data_empty",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "feature5",
+      "threshold": 2,
+      "wires": [
+        [
+          "op0",
+          1
+        ],
+        [
+          "op1",
+          1
+        ],
+        [
+          "op2",
+          -1
+        ],
+        [
+          "op3",
+          -1
+        ],
+        [
+          "ctrl_empty",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "feature6",
+      "threshold": 2,
+      "wires": [
+        [
+          "op2",
+          1
+        ],
+        [
+          "op3",
+          1
+        ],
+        [
+          "top_is_zero",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "feature7",
+      "threshold": 1,
+      "wires": [
+        [
+          "op0",
+          1
+        ],
+        [
+          "op1",
+          1
+        ],
+        [
+          "op2",
+          -1
+        ],
+        [
+          "data_empty",
+          -1
+        ],
+        [
+          "top_is_zero",
+          -1
+        ],
+        [
+          "ctrl_empty",
+          -1
+        ],
+        [
+          "ram_addr_valid",
+          -1
+        ]
+      ]
+    },
+    {
+      "name": "memory",
+      "threshold": 2,
+      "wires": [
+        [
+          "data_empty",
+          1
+        ],
+        [
+          "top_is_zero",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "action0",
+      "threshold": 0,
+      "wires": [
+        [
+          "op0",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "action1",
+      "threshold": 0,
+      "wires": [
+        [
+          "op1",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "action2",
+      "threshold": 0,
+      "wires": [
+        [
+          "op2",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "action3",
+      "threshold": 0,
+      "wires": [
+        [
+          "op3",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "modifier",
+      "threshold": 0,
+      "wires": [
+        [
+          "feature6",
+          1
+        ],
+        [
+          "feature7",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "valid",
+      "threshold": 1,
+      "wires": [
+        [
+          "op1",
+          -1
+        ],
+        [
+          "op2",
+          -1
+        ],
+        [
+          "op3",
+          -1
+        ],
+        [
+          "data_has_one",
+          1
+        ],
+        [
+          "ctrl_empty",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "done",
+      "threshold": 0,
+      "wires": [
+        [
+          "eos",
+          1
+        ],
+        [
+          "feature0",
+          1
+        ],
+        [
+          "feature1",
+          1
+        ],
+        [
+          "feature2",
+          1
+        ],
+        [
+          "feature3",
+          1
+        ],
+        [
+          "feature4",
+          1
+        ],
+        [
+          "feature5",
+          1
+        ]
+      ]
+    }
+  ],
+  "organs": {
+    "slice-organs.json": {
+      "receipt": "0680",
+      "name": "slice-organs.json",
+      "sha256": "82feb3fa06fe6710d0daf62609eaab3699fd6c1faa183e4a13ba950e2fb51393"
+    },
+    "learned-slices.h": {
+      "receipt": "0680",
+      "name": "learned-slices.h",
+      "sha256": "188017c950fce03a96fb71000aa3d3b0df6be4431e5a75714214794f0638e866"
+    },
+    "byte-multiplier.json": {
+      "receipt": "0641",
+      "name": "toolbox/byte_multiplier.json",
+      "sha256": "f2f2ab9bc0c659504634e1b1fa40d7a461c52fdbbc2613c0b4221bc0eda77b5c"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "format": "r01.stack-cpu-demo.v1",
+  "provenance": {
+    "receipt": "0710",
+    "report_sha256": "9a1f51220b746d16f2331b88c32ef8372bd8205185163d4ede088dea306b52b1"
+  },
+  "files": {
+    "controller.json": "0d746525922e474dc6467a3726ab72b4522b929523d31623708cc1b2ec759941",
+    "slice-organs.json": "82feb3fa06fe6710d0daf62609eaab3699fd6c1faa183e4a13ba950e2fb51393",
+    "byte-multiplier.json": "f2f2ab9bc0c659504634e1b1fa40d7a461c52fdbbc2613c0b4221bc0eda77b5c",
+    "sealed-programs.txt": "4f734d6154f5fb52c74227ffe74ecb3f14a85775401cd6438a623b640943c2d9",
+    "cut-witnesses.json": "9ff9388c9d640e58b8fec55184eabfa6a25e666121c2d0d6351c7adbe18c8f13"
+  },
+  "proofs": {
+    "whole-cpu": {
+      "file": "proofs/whole-cpu.smt2",
+      "sha256": "4e77bd16195617be4d0ea8958a58a489981d4441adca5bf735d2e973a887af5c",
+      "status": "unsat",
+      "checks": 1
+    },
+    "reset": {
+      "file": "proofs/reset.smt2",
+      "sha256": "dd5f9448422599f87854c169f05dd8aad94de79a4a4836913f2088f862ed96dc",
+      "status": "unsat",
+      "checks": 1
+    },
+    "add-word": {
+      "file": "proofs/add-word.smt2",
+      "sha256": "63a55b27fa14b3c6f71505dfeac7b1476a9f43493180d82f8b2b1d5167e5f8d1",
+      "status": "unsat",
+      "checks": 1
+    },
+    "subtract-word": {
+      "file": "proofs/subtract-word.smt2",
+      "sha256": "a3b98a69b08a9787d6f2b95ecbac93e39cd5a661fbe89a27dfa7a332ee82f538",
+      "status": "unsat",
+      "checks": 1
+    },
+    "multiply-byte-placement": {
+      "file": "proofs/multiply-byte-placement.smt2",
+      "sha256": "97e011534a99bb4183f36895912a3d1de3544f805a11567bad78721d79e27013",
+      "status": "unsat",
+      "checks": 1
+    },
+    "multiply-word-polynomial": {
+      "file": "proofs/multiply-word-polynomial.smt2",
+      "sha256": "7de8f5a88cfc469d6025d1e42a247056ed13cdb16a4fc6ba60221329616e1f15",
+      "status": "unsat",
+      "checks": 1
+    },
+    "multiplier-257-parts": {
+      "file": "proofs/multiplier-257-parts.smt2",
+      "sha256": "9ac7a7714976df3ab9fb05f45b48e8b3fcd7050f58ee707725c00002d9eb3310",
+      "status": "unsat",
+      "checks": 257
+    },
+    "ram-cut": {
+      "file": "proofs/ram-cut.smt2",
+      "sha256": "13e2c4cb92c1b60fe1422f0bd4f0743fb8324f3ac9f71b7f33c02845abd897cd",
+      "status": "sat",
+      "checks": 1
+    },
+    "data-stack-cut": {
+      "file": "proofs/data-stack-cut.smt2",
+      "sha256": "61d76344f8dc0e9980cd944770de2865bbe7faa496ca78cde88483a2b978f6e5",
+      "status": "sat",
+      "checks": 1
+    },
+    "control-pc-cut": {
+      "file": "proofs/control-pc-cut.smt2",
+      "sha256": "8c6ef8da5ece73bad422ca56d0402b41137cfad34ce112383b0e4bda8fa823aa",
+      "status": "sat",
+      "checks": 1
+    },
+    "adder-cut": {
+      "file": "proofs/adder-cut.smt2",
+      "sha256": "f2ca098401ac4acffa53b8c5637008c468ce76ce99673724ced867ad49b1efb1",
+      "status": "sat",
+      "checks": 1
+    },
+    "subtractor-cut": {
+      "file": "proofs/subtractor-cut.smt2",
+      "sha256": "eb31349938e3006e44fb4ffc092b065c9cbdd1587f0a5be50015fda0990c3686",
+      "status": "sat",
+      "checks": 1
+    },
+    "multiplier-cut": {
+      "file": "proofs/multiplier-cut.smt2",
+      "sha256": "1cf871a590396b75287c5e27ca1227763a1c999480098b49b1c76ca43bac999f",
+      "status": "sat",
+      "checks": 1
+    }
+  },
+  "archived_trace_digest": "196522d8441eaad634dcf2b0aaec1a809db6a90d07a8c9e9668d69f2dc0c68cd",
+  "panel": {
+    "cases": 4096,
+    "ticks": 853925,
+    "families": {
+      "array-sum": {
+        "valid_count": 512,
+        "valid_exact": 512,
+        "max_call_depth": 0,
+        "max_iterations": 16,
+        "calls": 0,
+        "returns": 0,
+        "ram_reads": 20400,
+        "ram_writes": 16324,
+        "malformed_count": 512,
+        "malformed_exact": 512
+      },
+      "fibonacci": {
+        "malformed_count": 512,
+        "malformed_exact": 512,
+        "valid_count": 512,
+        "valid_exact": 512,
+        "max_call_depth": 0,
+        "max_iterations": 32,
+        "calls": 0,
+        "returns": 0,
+        "ram_reads": 46117,
+        "ram_writes": 38020
+      },
+      "combined": {
+        "malformed_count": 512,
+        "malformed_exact": 512,
+        "valid_count": 512,
+        "valid_exact": 512,
+        "max_call_depth": 1,
+        "max_iterations": 32,
+        "calls": 9121,
+        "returns": 9121,
+        "ram_reads": 36996,
+        "ram_writes": 20290
+      },
+      "recursive": {
+        "malformed_count": 512,
+        "malformed_exact": 512,
+        "valid_count": 512,
+        "valid_exact": 512,
+        "max_call_depth": 19,
+        "max_iterations": 0,
+        "calls": 6897,
+        "returns": 6897,
+        "ram_reads": 0,
+        "ram_writes": 0
+      }
+    }
+  },
+  "fixture_source_sha256": "d75f2a5bcfee1e8eefa512337c00be80d6eec77073e998a7acda1d47d5cf3b1f",
+  "organs": {
+    "slice-organs.json": "82feb3fa06fe6710d0daf62609eaab3699fd6c1faa183e4a13ba950e2fb51393",
+    "byte-multiplier.json": "f2f2ab9bc0c659504634e1b1fa40d7a461c52fdbbc2613c0b4221bc0eda77b5c"
+  }
+}

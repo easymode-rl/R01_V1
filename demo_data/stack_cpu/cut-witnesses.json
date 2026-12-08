@@ -1,0 +1,362 @@
+{
+  "ram-cut": {
+    "code": [
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        711
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        10,
+        0
+      ]
+    ],
+    "intact": {
+      "value": 711,
+      "ticks": 6,
+      "halt_pc": 5,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 1,
+      "writes": 1,
+      "math": 0,
+      "data_depth": 2,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    },
+    "cut": {
+      "value": 17,
+      "ticks": 6,
+      "halt_pc": 5,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 0,
+      "data_depth": 3,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 0,
+      "halted": true,
+      "fault": false
+    }
+  },
+  "data-stack-cut": {
+    "code": [
+      [
+        0,
+        912
+      ]
+    ],
+    "intact": {
+      "value": 912,
+      "ticks": 2,
+      "halt_pc": 1,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 0,
+      "data_depth": 1,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    },
+    "cut": {
+      "value": 0,
+      "ticks": 2,
+      "halt_pc": 1,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 0,
+      "data_depth": 0,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 0,
+      "halted": true,
+      "fault": false
+    }
+  },
+  "control-pc-cut": {
+    "code": [
+      [
+        0,
+        8
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        0,
+        71
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        0,
+        71
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        9,
+        0
+      ]
+    ],
+    "intact": {
+      "value": 36,
+      "ticks": 69,
+      "halt_pc": 6,
+      "loop_jumps": 0,
+      "calls": 10,
+      "returns": 10,
+      "reads": 0,
+      "writes": 0,
+      "math": 19,
+      "data_depth": 10,
+      "control_depth": 10,
+      "call_depth": 10,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    },
+    "cut": {
+      "value": 8,
+      "ticks": 7,
+      "halt_pc": 6,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 2,
+      "data_depth": 2,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    }
+  },
+  "adder-cut": {
+    "code": [
+      [
+        0,
+        65535
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "intact": {
+      "value": 1,
+      "ticks": 4,
+      "halt_pc": 3,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 1,
+      "data_depth": 2,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    },
+    "cut": {
+      "value": 0,
+      "ticks": 4,
+      "halt_pc": 3,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 0,
+      "data_depth": 2,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    }
+  },
+  "subtractor-cut": {
+    "code": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "intact": {
+      "value": 65535,
+      "ticks": 4,
+      "halt_pc": 3,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 1,
+      "data_depth": 2,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    },
+    "cut": {
+      "value": 0,
+      "ticks": 4,
+      "halt_pc": 3,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 0,
+      "data_depth": 2,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    }
+  },
+  "multiplier-cut": {
+    "code": [
+      [
+        0,
+        511
+      ],
+      [
+        0,
+        65535
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    "intact": {
+      "value": 65025,
+      "ticks": 4,
+      "halt_pc": 3,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 1,
+      "data_depth": 2,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    },
+    "cut": {
+      "value": 0,
+      "ticks": 4,
+      "halt_pc": 3,
+      "loop_jumps": 0,
+      "calls": 0,
+      "returns": 0,
+      "reads": 0,
+      "writes": 0,
+      "math": 0,
+      "data_depth": 2,
+      "control_depth": 0,
+      "call_depth": 0,
+      "valid": 1,
+      "halted": true,
+      "fault": false
+    }
+  }
+}

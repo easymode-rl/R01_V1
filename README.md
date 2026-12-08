@@ -1,4 +1,4 @@
-# R01 v1.5 · External stack memory
+# R01 v1.6 · Stored-program stack CPU
 
 R01 builds and reuses small circuits on a regular home PC. Each cell adds its connected inputs, checks a threshold, and outputs a bit. Feeding some of those bits back gives the circuit memory. Once R01 learns a circuit, it can save the weights and use that circuit in another task.
 
@@ -23,6 +23,7 @@ Across the promoted changes in #0683–#0703, fixed-work Regulator CPU time went
 
 - **#0680** evolved new four-bit adder and subtractor slices and reused the borrow signal for comparisons. The 16-program switchboard used **52.92% fewer native cycles** than its matched bit-serial control.
 - **#0704 and #0706** trained small circuits to drive external binary stacks. These controllers are available as saved skills in Demo 9.
+- **#0707–#0710** progressed from postfix arithmetic to an interpreter with a data stack, a control stack, a program counter, and indexed RAM. Demo 10 replays the frozen #0710 controller and arithmetic organs.
 
 ## What runs each tick?
 
@@ -53,6 +54,13 @@ One stack handles balanced parentheses, two kinds of nested brackets, and bit-st
 - **Native testing.** The frozen circuits matched all **26,440 held-out sequences** at lengths up to 64. The one-stack tasks and FIFO used lengths 10–64. Duplicate recognition and three-way counting trained through length 12, then tested at lengths 13–64.
 - **Formal verification.** Z3 proved the modeled step and invariant rules for arbitrary stack depth. Demo 9 reruns those proofs, matches the full traces from the native tests, and reruns each stack-action cut after reloading the JSON.
 
+## Stored-program stack CPU
+
+The #0710 experiment evolved a 16-cell, 51-wire controller from short-program outcomes. Its outputs select stack actions, calls, returns, and jumps. The two stacks, program counter, and 32-word RAM carry execution state.
+
+- **Native testing.** The archived CPU matched all 4,096 sealed programs, including 2,048 malformed programs. Valid cases included recursion up to 19 call frames, RAM Fibonacci through 32 iterations, pointer-indexed arrays of up to 16 elements, and programs combining subroutines, RAM, loops, and arithmetic.
+- **Formal verification.** Z3 proved the step invariant for arbitrary modeled data- and control-stack depths with 32 words of RAM. The native tests use a finite execution watchdog. Demo 10 replays the complete sealed panel and matches its archived trace hashes, reruns the step and arithmetic proofs, checks six independent cuts, and repeats the replay after a fresh JSON load.
+
 ## Run the demos
 
 Use Python 3.12. From the repository folder, install the one demo dependency.
@@ -72,8 +80,9 @@ python -m pip install -r requirements.txt
 | `python -B run_demo.py vulcan` | Checks all 256 combinations of eight form flags, catches 1,000 simulated extraction errors, and proves the approval rule. |
 | `python -B run_demo.py program_switchboard` | Checks all 16 saved Conductors, 879,132 valid queries, stable Router hold, causal cuts, and fresh JSON reload. |
 | `python -B run_demo.py stacks` | Replays six one- and two-stack skills, checks the archived native traces, and reruns arbitrary-depth proofs and stack-action cuts. |
+| `python -B run_demo.py stack_cpu` | Replays all 4,096 sealed stored-program CPU cases, verifies the modeled step rules, and checks six causal cuts and JSON reload. |
 
-Run all nine with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
+Run all ten with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
 
 ## Explore the source
 
