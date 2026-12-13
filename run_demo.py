@@ -16,6 +16,7 @@ DEMOS = {
     "stack_cpu": "Evolved stored-program stack CPU",
     "compiler_stack": "Four-layer evolved compiler-to-CPU stack",
     "skill_library": "Autonomous self-wiring and lifelong skill growth",
+    "first_response": "Eight-cell controllers under two different response timings",
 }
 
 

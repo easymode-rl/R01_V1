@@ -1,6 +1,10 @@
-# R01 v1.8 · Autonomous skill-library growth
+# R01 · Recurrent binary circuits on a home PC
 
 R01 builds and reuses small circuits on a regular home PC. Each cell adds its connected inputs, checks a threshold, and outputs a bit. Feeding some of those bits back gives the circuit memory. Once R01 learns a circuit, it can save the weights and use that circuit in another task.
+
+**Research update · December 13, 2026** — Two eight-cell controllers tied on 400 election cases. Give them one blank tick before the first reply and one asks twice. The other waits and commits correctly. [See the experiment and its limits](research/first-response.md) or replay the native traces with `python -B run_demo.py first_response` after [setup](#run-the-demos). This update adds a frozen research demo to the v1.8 public engine.
+
+The [research journal](JOURNAL_SUMMARY.md) covers the separate 2,692-skill installation, the smaller library that tied it on two exams, and the memory experiments that followed. The repository includes selected reproducible examples.
 
 For example, R01 evolved one 4-bit slice that can hold, increment, decrement, or shift a register. We connected eight copies of that slice into a 32-bit core with zero retraining. Z3 checks the assembled circuit against the instruction rules.
 
@@ -106,8 +110,9 @@ python -m pip install -r requirements.txt
 | `python -B run_demo.py stack_cpu` | Replays all 4,096 sealed stored-program CPU cases, verifies the modeled step rules, and checks six causal cuts and JSON reload. |
 | `python -B run_demo.py compiler_stack` | Replays both 4,096-case compiler panels through the frozen CPU and math organs. Checks archived traces, modeled proofs, causal cuts, and JSON reload. |
 | `python -B run_demo.py skill_library` | Checks the 64-skill serial chain, registered Skills #65 and #66, archived traces, all-history proofs, and causal cuts. |
+| `python -B run_demo.py first_response` | Replays two eight-cell controllers on ten menus and checks every state against the recorded native traces, including two failures. |
 
-Run all twelve with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
+Run all thirteen with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
 
 ## Explore the source
 
@@ -133,6 +138,12 @@ Set-Location ..\r01-native
 ```
 
 The bank audit saves `circuit.json` in version 3 format. Each component carries a SHA-256 hash and an ordered list of input wires. A saved graph can be proved and replayed with the source launcher using a reload request with `action` set to `"reload"`, the same `machine`, a request-relative `circuit_path`, and input `programs`.
+
+## The ultimate goal
+
+The long-term goal is a machine that can learn through experience, develop its own understanding of relationships, remember successes and mistakes, recognize its limitations, develop strategies independently, create things its creator never explicitly taught it to create, and eventually participate in its own intellectual development.
+
+The current research tests individual parts of that goal through math and coding tasks. Researchers design the lessons. R01's recurrent circuits make the choices credited to R01. Independent checks determine which claims the evidence supports.
 
 ## The 11 Standing Rules of R01
 
