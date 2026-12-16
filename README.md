@@ -10,6 +10,12 @@ For example, R01 evolved one 4-bit slice that can hold, increment, decrement, or
 
 R01 can also choose saved components and wire their ports. It learned to send a pattern detector’s output into a decade counter and chose parallel wiring for a separate code gate. The same reuse approach built integer division, square root, circle collision, and a discrete PID controller. The saved circuits are readable JSON.
 
+## Starter hardware · Hardened v3
+
+**RESEARCHER-ENGINEERED STARTER HARDWARE (constructed and Z3-verified by GPT-6.3, NOT self-discovered by R01)**
+
+The [hardware provenance record](STARTER_HARDWARE.md) documents this separate addition to the Windows installation. It is excluded from learned skill counts.
+
 ## Core improvements
 
 | Role | Deployed change | Measured native savings |

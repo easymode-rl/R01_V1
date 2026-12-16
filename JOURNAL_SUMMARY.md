@@ -1,5 +1,11 @@
 # Research highlights
 
+## Starter hardware · Hardened v3
+
+**RESEARCHER-ENGINEERED STARTER HARDWARE (constructed and Z3-verified by GPT-6.3, NOT self-discovered by R01)**
+
+The [hardware provenance record](STARTER_HARDWARE.md) documents this separate addition to the Windows installation. It is excluded from learned skill counts.
+
 ## How much does a larger library help?
 
 The #3749 installation contained 2,692 skills. A cold audit in #3750 matched 2,692 distinct canonical behaviors and reproduced 5,456 all-history proofs, 1,543,340 sealed runs and 13,444 causal cuts. Those checks establish that the saved circuits meet their specified contracts. Choosing the right circuits on new questions is a separate test.
