@@ -1,0 +1,677 @@
+{
+  "receipt": 3986,
+  "receipt_sha256": "81df61ba57a58ab2cbb5c161bee64832cc41e586ba4e49598e58a9ebe6967d01",
+  "banks": {
+    "s1": {
+      "binary": [
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "inputs": [
+        [
+          0,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ]
+      ],
+      "leaf": [
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "s2": {
+      "binary": [
+        [
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "inputs": [
+        [
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          1
+        ]
+      ],
+      "leaf": [
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  },
+  "cases": {
+    "s1/q1020": {
+      "layout": [
+        19,
+        20,
+        0,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s1/q1021": {
+      "layout": [
+        21,
+        25,
+        0,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q1110": {
+      "layout": [
+        21,
+        25,
+        1,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q1111": {
+      "layout": [
+        25,
+        24,
+        2,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q1760": {
+      "layout": [
+        19,
+        24,
+        1,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s1/q1761": {
+      "layout": [
+        21,
+        24,
+        0,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s1/q3080": {
+      "layout": [
+        19,
+        25,
+        0,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q3081": {
+      "layout": [
+        21,
+        25,
+        0,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q6450": {
+      "layout": [
+        21,
+        25,
+        1,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q6451": {
+      "layout": [
+        21,
+        25,
+        0,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q7310": {
+      "layout": [
+        19,
+        20,
+        0,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s1/q7311": {
+      "layout": [
+        19,
+        24,
+        0,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s1/q7360": {
+      "layout": [
+        19,
+        20,
+        0,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s1/q7361": {
+      "layout": [
+        19,
+        25,
+        0,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q7770": {
+      "layout": [
+        19,
+        25,
+        0,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q7771": {
+      "layout": [
+        21,
+        25,
+        1,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s1/q8850": {
+      "layout": [
+        20,
+        25,
+        2,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s1/q8851": {
+      "layout": [
+        21,
+        24,
+        1,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q1000": {
+      "layout": [
+        7,
+        3,
+        0,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s2/q1001": {
+      "layout": [
+        5,
+        6,
+        1,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q2120": {
+      "layout": [
+        2,
+        1,
+        2,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q2121": {
+      "layout": [
+        7,
+        2,
+        1,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q3250": {
+      "layout": [
+        6,
+        1,
+        2,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q3251": {
+      "layout": [
+        5,
+        1,
+        0,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s2/q3930": {
+      "layout": [
+        7,
+        6,
+        1,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q3931": {
+      "layout": [
+        2,
+        3,
+        0,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q4450": {
+      "layout": [
+        5,
+        1,
+        0,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s2/q4451": {
+      "layout": [
+        6,
+        1,
+        0,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q6960": {
+      "layout": [
+        2,
+        7,
+        1,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s2/q6961": {
+      "layout": [
+        2,
+        5,
+        1,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s2/q7190": {
+      "layout": [
+        7,
+        3,
+        2,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s2/q7191": {
+      "layout": [
+        7,
+        1,
+        2,
+        1
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "dcedc8380584fec50d50f15245b00d92b01e2720e26d65daca2007e560d5de61"
+    },
+    "s2/q8320": {
+      "layout": [
+        2,
+        3,
+        2,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q8321": {
+      "layout": [
+        2,
+        3,
+        0,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q9290": {
+      "layout": [
+        2,
+        3,
+        0,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    },
+    "s2/q9291": {
+      "layout": [
+        5,
+        6,
+        1,
+        0
+      ],
+      "edges": 64,
+      "ticks": 152,
+      "address_sha256": "08b7106528c2ab07edbf5df2705bc75e59db7c89dd9834c64862ba2bbb5fa161"
+    }
+  },
+  "counts": {
+    "reliable 128": {
+      "ticks": 1769472,
+      "report_correct": 1756496,
+      "report_disagreements": 881496,
+      "report_correct_disagreement": 868520,
+      "forecast_correct": 1726484
+    },
+    "reliable 16-48": {
+      "ticks": 1769472,
+      "report_correct": 1714808,
+      "report_disagreements": 881496,
+      "report_correct_disagreement": 826832,
+      "forecast_correct": 1711940
+    },
+    "identical clean": {
+      "ticks": 442368,
+      "report_correct": 442368,
+      "report_disagreements": 0,
+      "report_correct_disagreement": 0,
+      "forecast_correct": 432288
+    },
+    "permanent reliable": {
+      "ticks": 442368,
+      "report_correct": 441488,
+      "report_disagreements": 217152,
+      "report_correct_disagreement": 216272,
+      "forecast_correct": 431924
+    },
+    "fair identity": {
+      "ticks": 442368,
+      "report_correct": 333572,
+      "report_disagreements": 217152,
+      "report_correct_disagreement": 108356,
+      "forecast_correct": 399732
+    },
+    "noisy audits": {
+      "ticks": 442368,
+      "report_correct": 381224,
+      "report_disagreements": 217152,
+      "report_correct_disagreement": 156008,
+      "forecast_correct": 412124
+    },
+    "agreement gap 7": {
+      "ticks": 442368,
+      "report_correct": 441488,
+      "report_disagreements": 206136,
+      "report_correct_disagreement": 205256,
+      "forecast_correct": 431958
+    },
+    "agreement gap 16": {
+      "ticks": 442368,
+      "report_correct": 441488,
+      "report_disagreements": 191088,
+      "report_correct_disagreement": 190208,
+      "forecast_correct": 431924
+    },
+    "agreement gap 31": {
+      "ticks": 442368,
+      "report_correct": 441488,
+      "report_disagreements": 165096,
+      "report_correct_disagreement": 164216,
+      "forecast_correct": 432144
+    }
+  }
+}

@@ -1,5 +1,13 @@
 # Research highlights
 
+## December 16–17, 2026 · Which earlier result should change the next decision?
+
+In [Lessons 200–240](research/lessons-200-240.md), R01 reused arithmetic and register programs, learned how to match late results with earlier forecasts and learned when an older answer still carries useful information. Lesson 236 is a controlled example of a teaching change that helped. Making a hidden decision visible in the final arithmetic bit raised the number of exact controllers from 29/36 to 36/36.
+
+The same idea produced **no additional wins** in Lesson 240. Both training conditions elected the same 36 reporter selectors. Each passed the full finite-state check. When the trustworthy reporter changed unpredictably, accuracy on disagreements was 49.899%. The [reporter study and replay](research/reporter.md) explain how both findings can be true.
+
+An earlier [first-response experiment](research/first-response.md) shows how one blank tick exposed a controller that asked twice despite a perfect practice score.
+
 ## Starter hardware · Hardened v3
 
 **RESEARCHER-ENGINEERED STARTER HARDWARE (constructed and Z3-verified by GPT-6.3, NOT self-discovered by R01)**
@@ -53,9 +61,9 @@ The 19 studies from #3764 through #3782 used isolated copies. Each row describes
 | #0668 | The 50-cell Role #21 cursor reduced six ticks to two. Live caller cycles fell 51.5%, and fixed-work Regulator CPU fell 20.7% while matching every slot ballot. |
 | #0669–#0671 | Saved components built a 10-cell divider, 9-cell square root, 13-cell circle test, and 15-cell signed PID controller. Divider and square root each matched all 65,536 cases. Z3 proved the circle result across all 16,777,216 triples. The PID reached the one-unit lock band on 256/256 simulated episodes versus 0/256 for P-only control. Demo 6 reloads all four skills. |
 
-## The 11 Standing Rules of R01
+## The 12 Standing Rules of R01
 
-The [standing rules](README.md#the-11-standing-rules-of-r01) set the standard for design, replay, verification, and promotion. Rule 10 keeps general analysis and control in the 22-role core and stores task-specific skills, memories, and thoughts in a separate on-demand library. Rule 11 focuses the work on the learner, computing and the coding agent. The #0659 target takes generic requests and loads verified components from the bank.
+The [standing rules](README.md#the-12-standing-rules-of-r01) set the standard for design, replay, verification, and promotion. Rule 10 keeps general analysis and control in the 22-role core and stores task-specific skills, memories, and thoughts in a separate on-demand library. Rule 11 focuses the work on the learner, computing and the coding agent. Rule 12 requires independent consistency and capacity checks before extended training. Any examiner solution stays outside the learner. The #0659 target takes generic requests and loads verified components from the bank.
 
 ## Dead Ends to Avoid
 

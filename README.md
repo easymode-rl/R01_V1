@@ -2,7 +2,11 @@
 
 R01 builds and reuses small circuits on a regular home PC. Each cell adds its connected inputs, checks a threshold, and outputs a bit. Feeding some of those bits back gives the circuit memory. Once R01 learns a circuit, it can save the weights and use that circuit in another task.
 
-**Research update · December 13, 2026** — Two eight-cell controllers tied on 400 election cases. Give them one blank tick before the first reply and one asks twice. The other waits and commits correctly. [See the experiment and its limits](research/first-response.md) or replay the native traces with `python -B run_demo.py first_response` after [setup](#run-the-demos). This update adds a frozen research demo to the v1.8 public engine.
+**Research update · December 17, 2026** — Which of two reports should R01 trust when it can only check yesterday's answer? In Lesson 240, all 36 learned selectors followed the specified rule across every modeled input history. With a stable source, the first disagreement was essentially a guess. After one informative check they got all 5,184 subsequent decisions right at each tested gap. [Read the experiment and its limits](research/reporter.md).
+
+Run `python -B -m demos.reporter` from this folder with Python 3.12. This standalone replay uses the standard library. It checks the frozen selectors against native trace hashes and shows what happens when the checks themselves are wrong.
+
+The [research log for Lessons 200–240](research/lessons-200-240.md) covers arithmetic composition, retrieval costs, delayed outcomes and memory. This update adds research evidence and a demo to the public v1.8 engine. The isolated experiments remain separate from the live installation.
 
 The [research journal](JOURNAL_SUMMARY.md) covers the separate 2,692-skill installation, the smaller library that tied it on two exams, and the memory experiments that followed. The repository includes selected reproducible examples.
 
@@ -117,8 +121,9 @@ python -m pip install -r requirements.txt
 | `python -B run_demo.py compiler_stack` | Replays both 4,096-case compiler panels through the frozen CPU and math organs. Checks archived traces, modeled proofs, causal cuts, and JSON reload. |
 | `python -B run_demo.py skill_library` | Checks the 64-skill serial chain, registered Skills #65 and #66, archived traces, all-history proofs, and causal cuts. |
 | `python -B run_demo.py first_response` | Replays two eight-cell controllers on ten menus and checks every state against the recorded native traces, including two failures. |
+| `python -B run_demo.py reporter` | Checks 36 frozen reporter selectors over all reachable histories and recomputes accuracy from archived counts. |
 
-Run all thirteen with `python -B run_demo.py all`. The demos use saved weights and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
+Run all fourteen with `python -B run_demo.py all`. The demos use saved weights or transition tables and run fresh checks with no compiler or GPU. `UNSAT` means Z3 found no failure under the proof's stated conditions. `SAT` on an ablation confirms a failure is possible. Vulcan checks the eight supplied field flags against the demo's rules.
 
 ## Explore the source
 
@@ -151,7 +156,7 @@ The long-term goal is a machine that can learn through experience, develop its o
 
 The current research tests individual parts of that goal through math and coding tasks. Researchers design the lessons. R01's recurrent circuits make the choices credited to R01. Independent checks determine which claims the evidence supports.
 
-## The 11 Standing Rules of R01
+## The 12 Standing Rules of R01
 
 1. **Recurrent binary decisions.** Decisions credited to R01 come from its circuits. Host code runs, grades, verifies, and measures them.
 2. **Design lessons, not circuits.** Set the task, exams, and feedback. R01 chooses the circuit.
@@ -167,6 +172,17 @@ The current research tests individual parts of that goal through math and coding
 11. **Mission Scope (Core Brain & Recurrent Coding-Agent / IDE Focus Only)**
 
     R01 is a general-purpose recurrent binary learning engine and coding agent built to live inside a recurrent IDE. Every unprompted research step, automated loop, or benchmark must directly strengthen (a) R01's general learning, pattern-discovery, verification, or self-wiring/composition engine, (b) active CPU efficiency and scalability (Rule 5), or (c) core coding, computing, and IDE capabilities (compilers, interpreters, math/logic primitives, code/rule verification, and reusable skill libraries). Never launch unrelated specialty demos (such as drones, mowers, games, or physical-control toys) unless the user explicitly requests that specific specialty task.
+
+12. **Feasibility Before Heavy Training (No Squeezing Impossible Boxes)**
+
+    Before launching any multi-lesson or extended training campaign on a new or combined capability, first verify through independent read-only checks that:
+
+    1. The combined requirements are mutually consistent (zero hidden contradictions), and
+    2. A valid solution is mathematically feasible within R01's current architectural capacity (or establish a lower bound showing expansion is required).
+
+    **Strict Firewall (Preserves Rule #2)**
+
+    The examiner/researchers are allowed to verify THAT a solution exists, but MUST NEVER supply, copy, seed, or leak any examiner-found circuit or weights to R01. R01 must still discover its own solution strictly through lessons and experience. If the current architecture is proven insufficient, pause training and address the architectural capacity bottleneck before running more lessons.
 
 Three protections apply throughout. Keep architecture limits scoped to the test, preserve reproducible evidence, and verify causal attribution with ablation or the relevant native control.
 

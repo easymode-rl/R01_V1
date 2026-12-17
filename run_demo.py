@@ -17,6 +17,7 @@ DEMOS = {
     "compiler_stack": "Four-layer evolved compiler-to-CPU stack",
     "skill_library": "Autonomous self-wiring and lifelong skill growth",
     "first_response": "Eight-cell controllers under two different response timings",
+    "reporter": "Which reporter should R01 trust after a delayed check?",
 }
 
 

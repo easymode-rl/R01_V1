@@ -57,4 +57,4 @@ These conclusions apply to the frozen controllers, protocol and 17 source pairs.
 - [Trace data](../demo_data/first_response/traces.json) contains the eight introduction controls, the leading-blank witness and the contiguous witness. Tick numbers count clocks. Mark indices count data samples. A blank advances the controller without consuming a sample.
 - Receipt #3782 archive SHA-256 is `adead76cccfe7725e5ede6c04d5d51ded1ecf9492c36e140c9cd40237cd36cbc`. The included files are extracts. Their own SHA-256 values are pinned in the replay.
 
-See the [research journal](../JOURNAL_SUMMARY.md) and [standing rules](../README.md#the-11-standing-rules-of-r01).
+See the [research journal](../JOURNAL_SUMMARY.md) and [standing rules](../README.md#the-12-standing-rules-of-r01).
